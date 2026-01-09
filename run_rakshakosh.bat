@@ -8,10 +8,15 @@ REM ======================================================
 set BASE_DIR=%~dp0
 
 echo [RakshaKosh] Starting in Air-Gapped Mode
+echo [RakshaKosh] Forcing GPU Mode (CUDA)...
+set OLLAMA_GPU=cuda
+
 echo [RakshaKosh] Checking model availability...
+
+REM Check for phi3 (Default Model)
 ollama list | find "phi3" >nul
 if "%ERRORLEVEL%"=="0" (
-    echo [RakshaKosh] Model 'phi3' found.
+    echo [RakshaKosh] Model 'phi3' found. [OK]
 ) else (
     echo [RakshaKosh] Model 'phi3' NOT found. Pulling...
     ollama pull phi3

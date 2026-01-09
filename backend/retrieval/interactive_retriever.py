@@ -11,6 +11,7 @@ from qdrant_client import QdrantClient
 from rank_bm25 import BM25Okapi
 import numpy as np
 from backend.utils.logger import RakshaLogger
+from backend.utils.model_loader import get_model_path
 
 # LLM-based reranker (USP: Domain-agnostic reranking)
 from backend.ai_model.rag.llm_reranker import LLMReranker
@@ -29,8 +30,8 @@ class InteractiveRetriever:
         self.client = QdrantClient(url="http://localhost:6333")
         self.use_llm_reranker = use_llm_reranker
 
-        RakshaLogger.info("Retriever", "📥 Loading models...")
-        self.embed_model = SentenceTransformer(embed_model)
+        RakshaLogger.info("Retriever", "📥 Loading models on GPU...")
+        self.embed_model = SentenceTransformer(get_model_path(embed_model), device="cuda")
         
         # Choose reranker based on flag
         if use_llm_reranker:
@@ -39,7 +40,7 @@ class InteractiveRetriever:
             self.reranker = None  # Disable cross-encoder
         else:
             RakshaLogger.info("Retriever", "🎯 Using CrossEncoder reranker")
-            self.reranker = CrossEncoder(rerank_model)
+            self.reranker = CrossEncoder(get_model_path(rerank_model))
             self.llm_reranker = None
 
         # Load all chunks for BM25

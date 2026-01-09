@@ -9,7 +9,7 @@ class QueryDecomposer:
     Used for "Multi-hop Reasoning" where a single retrieval might miss context.
     """
     
-    def __init__(self, model_name="llama3.1:8b"):
+    def __init__(self, model_name="phi3"):
         self.llm = ChatOllama(model=model_name, temperature=0)
         RakshaLogger.info("Agent", "🧠 Query Decomposer Initialized")
 
@@ -47,3 +47,34 @@ class QueryDecomposer:
         except Exception as e:
             RakshaLogger.warning("Agent", f"Decomposition failed, using original: {e}")
             return [query]
+
+    def synthesize_multihop(self, original_query: str, sub_answers: dict) -> str:
+        """
+        Multi-hop Reasoning: Synthesize answers from multiple sub-queries.
+        This combines partial answers into a coherent final response.
+        
+        Args:
+            original_query: The user's original question
+            sub_answers: Dict of {sub_query: answer_text}
+        """
+        context = "\n\n".join([f"### {q}\n{a}" for q, a in sub_answers.items()])
+        
+        prompt = f"""You are a synthesis expert. The user asked: "{original_query}"
+
+We retrieved partial answers for sub-questions:
+
+{context}
+
+Now synthesize these into a single, coherent, comprehensive answer to the original question.
+Be conversational and cite sources where available.
+"""
+        
+        try:
+            response = self.llm.invoke(prompt)
+            synthesis = response.content if hasattr(response, 'content') else str(response)
+            RakshaLogger.success("Agent", "🔗 Multi-hop Synthesis Complete")
+            return synthesis
+        except Exception as e:
+            RakshaLogger.error("Agent", f"Synthesis failed: {e}")
+            return "\n\n".join(sub_answers.values())
+

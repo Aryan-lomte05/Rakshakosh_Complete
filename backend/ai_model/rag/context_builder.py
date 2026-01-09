@@ -42,5 +42,11 @@ class ContextBuilder:
                     "is_primary": False
                 })
 
-        return "\n\n".join(context_blocks), citations
+        full_context = "\n\n".join(context_blocks)
+        
+        # SAFETY: Truncate to 12k chars (~3k tokens) to fit phi3 context (4k limit)
+        if len(full_context) > 12000:
+            full_context = full_context[:12000] + "\n...[TRUNCATED]"
+            
+        return full_context, citations
 

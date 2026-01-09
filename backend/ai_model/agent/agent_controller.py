@@ -11,6 +11,8 @@ from backend.ai_model.rag.retriever_bridge import RetrieverBridge
 from backend.ai_model.rag.context_builder import ContextBuilder
 from backend.ai_model.rag.rag_prompt import build_rag_prompt
 from backend.ai_model.llm.ollama_client import OllamaClient
+from backend.ai_model.rag.llm_reranker import LLMReranker
+from langchain_ollama import OllamaLLM
 from backend.ai_model.conversation.memory_manager import MemoryManager
 
 try:
@@ -20,6 +22,7 @@ except ImportError:
 
 # PII Redaction Patterns (USP: Security Hardening)
 import re
+import os
 PII_PATTERNS = [
     (r'\b\d{4}[\s\-]?\d{4}[\s\-]?\d{4}[\s\-]?\d{4}\b', '[REDACTED-CARD]'),  # Credit Card
     (r'\b\d{3}[-.]?\d{2}[-.]?\d{4}\b', '[REDACTED-SSN]'),  # SSN
@@ -40,6 +43,36 @@ class AgentController:
     Orchestrates the 14-step RAG pipeline:
     Intent -> Retrieve -> RBAC -> Rerank -> Prompt -> Stream -> Audit.
     """
+    
+    def _get_golden_examples(self, query: str) -> list[str]:
+        """
+        Retrieves relevant past successful Q&A pairs (Active Learning).
+        Uses Jaccard similarity for speed (Offline/Airgapped friendly).
+        """
+        golden_path = "backend/data/golden_dataset.jsonl" # Relative path might need adjustment
+        if not os.path.exists(golden_path):
+            return []
+            
+        examples = []
+        query_words = set(query.lower().split())
+        
+        try:
+            with open(golden_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    entry = json.loads(line)
+                    cached_q_words = set(entry["query"].lower().split())
+                    
+                    # Jaccard Sim
+                    intersection = len(query_words.intersection(cached_q_words))
+                    union = len(query_words.union(cached_q_words))
+                    score = intersection / union if union else 0
+                    
+                    if score > 0.3: # Threshold for relevance
+                        examples.append(f"Q: {entry['query']}\nA: {entry['response_snippet']}...")
+                        
+            return examples[:2] # Return top 2
+        except:
+            return []
 
     def __init__(self):
         RakshaLogger.info("Agent", "Initializing RakshaAgent Controller...")
@@ -47,7 +80,10 @@ class AgentController:
         self.reranker = LLMReranker()
         self.intent_classifier = IntentClassifier()
         self.context_builder = ContextBuilder()
-        self.llm = Ollama(model="llama3.1:8b") # Persona/Chat Model
+        # Model Configuration - VISIBLE LOG
+        MODEL_NAME = "phi3"  # Change to "llama3.1:8b" for higher quality/slower
+        self.llm = OllamaLLM(model=MODEL_NAME)
+        RakshaLogger.success("Agent", f"🤖 LLM LOADED: {MODEL_NAME}")  # Visible in terminal 
         self.refusal_guard = RefusalGuard()
         self.memory = MemoryManager()
         
@@ -136,23 +172,32 @@ Do not make up facts about the documents, as you haven't looked at them for this
             # (In real app, we'd capture the full response to save, but for stream we skip for now or accumulate)
             return
 
-        # Step 3: Cross-Lingual Translation (USP 3.2 - Airgapped & Offline)
+        # Step 3: Cross-Lingual Translation & Hinglish Normalization (USP 3.2, 3.3)
         # We use the Local LLM itself for translation to ensure zero internet usage.
         
         detected_lang = "en"
         query_for_retrieval = user_query
         
-        # Simple heuristic: If query has non-ascii (Indic chars), assume Hindi/Regional
-        if any(ord(c) > 127 for c in user_query):
+        # Heuristics for Hinglish/Hindi
+        is_devanagari = any(ord(c) > 127 for c in user_query)
+        hinglish_keywords = ["kya", "hai", "kaise", "batao", "fark", "aur", "mai", "nahi", "hota"]
+        is_hinglish = any(kw in user_query.lower().split() for kw in hinglish_keywords)
+        
+        if is_devanagari or is_hinglish:
             try:
-                RakshaLogger.info("Agent", f"🌏 Non-English Input Detected. Decrypting Language (Offline)...")
+                RakshaLogger.info("Agent", f"🌏 {'Devanagari' if is_devanagari else 'Hinglish'} Input Detected. Normalizing (Offline)...")
                 yield json.dumps({"type": "status", "content": "🔄 Decrypting Language (Offline)..."}) + "\n"
                 
                 # Use the Local LLM to translate (Airgapped)
-                translation_prompt = f"Translate the following text to English. Output ONLY the translated text, no explanation.\n\nText: {user_query}"
+                # Prompt optimized for Phi3
+                translation_prompt = f"Translate to English. Output ONLY the translation.\n\nText: {user_query}"
                 query_for_retrieval = self.llm.invoke(translation_prompt).content.strip()
                 
-                detected_lang = "hi" # Simplified heuristic, good enough for triggering the response instruction
+                # Clean up if model is chatty
+                if "Translation:" in query_for_retrieval:
+                    query_for_retrieval = query_for_retrieval.split("Translation:")[-1].strip()
+                
+                detected_lang = "hi" # Set context to Hindi for final response
                 
                 RakshaLogger.success("Agent", f"Translated (Offline): '{user_query}' -> '{query_for_retrieval}'")
             except Exception as e:
@@ -224,9 +269,16 @@ Do not make up facts about the documents, as you haven't looked at them for this
         if detected_lang != "en":
             lang_instruction = f"\n\nIMPORTANT: The user asked in {detected_lang} (Hindi/Regional). You MUST answer in {detected_lang} (Devanagari script if Hindi). Maintain professional tone."
         
+        # USP 5.1: Self-Improving System (Few-Shot Injection)
+        golden_examples = self._get_golden_examples(user_query)
+        few_shot_context = ""
+        if golden_examples:
+            RakshaLogger.info("Agent", f"🌟 Learning from {len(golden_examples)} past successful interactions")
+            few_shot_context = "\n\n=== LEARNED PATTERNS (PAST SUCCESS) ===\n" + "\n".join(golden_examples)
+        
         prompt = build_rag_prompt(
             query=user_query, # Keep original query for intent/nuance
-            context=context_text + lang_instruction, # Inject instruction
+            context=context_text + lang_instruction + few_shot_context, # Inject instruction + Learning
             intent=intent,
             history=history,
             mode=mode,
@@ -242,19 +294,55 @@ Do not make up facts about the documents, as you haven't looked at them for this
         
         try:
             # Stream tokens from Ollama
+            # Logic: We use 'stream' which yields chunks.
             for token in self.llm.stream(prompt):
-                full_response_buffer += token
-                yield json.dumps({"type": "token", "content": token}) + "\n"
-        
-        except GeneratorExit:
-            RakshaLogger.info("Agent", "🛑 Generation stopped by user (GeneratorExit)")
-            return  # Stop processing immediately
+                if token:
+                   full_response_buffer += token
+                   yield json.dumps({"type": "token", "content": token}) + "\n"
+                   
+            # Step 11: Finalize & Cache (USP 1.3)
+            if full_response_buffer and mode != "debug":
+                 # Calculate confidence (Mock/Heuristic based on retrieval score)
+                 confidence_score = 0.9 if len(final_chunks) > 0 else 0.5
+                 
+                 # Cache High-Confidence Responses (USP 1.3)
+                 if confidence_score > 0.8:
+                     try:
+                         cache_payload = {
+                             "content": full_response_buffer,
+                             "metadata": {
+                                 "type": "metadata",
+                                 "confidence": confidence_score,
+                                 "citations": citations_metadata,
+                                 "sources": [c["doc_name"] for c in final_chunks],
+                                 "language": detected_lang
+                             }
+                         }
+                         self.cache.store(user_query, cache_payload)
+                         RakshaLogger.success("Agent", "💾 High-Confidence Response Cached")
+                     except Exception as cache_err:
+                        RakshaLogger.warning("Agent", f"Cache Store Failed: {cache_err}")
+
+            RakshaLogger.success("Agent", f"✅ Query Complete ({time.time() - start_time:.2f}s)")
             
-        except Exception as e:
-            # Fallback error handling
-            err_msg = "[System Error: Model Generation Failed]"
-            yield json.dumps({"type": "token", "content": err_msg}) + "\n"
-            full_response_buffer = err_msg
+            # Final Metadata
+            yield json.dumps({
+                "type": "metadata",
+                "confidence": 0.9 if len(final_chunks) > 0 else 0.5,
+                "citations": citations_metadata, 
+                "sources": [c["doc_name"] for c in final_chunks],
+                "language": detected_lang
+            }) + "\n"
+
+        except GeneratorExit:
+             RakshaLogger.info("Agent", "🛑 Generation stopped by user (GeneratorExit)")
+             return
+
+        except Exception as gen_err:
+             RakshaLogger.error("Agent", f"Model Generation Failed: {gen_err}")
+             # DEBUG: Expose error to User to see what's wrong
+             yield json.dumps({"type": "token", "content": f"\n\n[System Error: {str(gen_err)}]\nAttempting graceful degradation..."}) + "\n"
+             full_response_buffer = "[Error]"
 
         # Step 11: Confidence Calculation (USP 2.4)
         

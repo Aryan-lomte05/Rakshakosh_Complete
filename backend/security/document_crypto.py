@@ -49,3 +49,13 @@ class DocumentCrypto:
             encrypted_package,
             associated_data=original_name.encode("utf-8")
         )
+
+    def decrypt_file_to_memory(self, encrypted_path: str) -> bytes:
+        """
+        Helper: Decrypts file deriving original name from path (removes .enc).
+        """
+        original_name = os.path.basename(encrypted_path)
+        if original_name.endswith(".enc"):
+            original_name = original_name[:-4]
+            
+        return self.decrypt_to_memory(encrypted_path, original_name)

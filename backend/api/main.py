@@ -19,20 +19,20 @@ from backend.api.analytics_api import router as analytics_router # Import analyt
 # App init
 # --------------------------------------------------
 
-app = FastAPI()
+app = FastAPI(title="RakshaKosh API (Air-Gapped)")
 
-# Add CORS
+# Security: CORs for local frontend only
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.include_router(agent_router)
-app.include_router(ingestion_router)
-app.include_router(analytics_router)
+app.include_router(ingestion_router, tags=["Ingestion"])  # No prefix - /ingest works directly
+app.include_router(agent_router, tags=["Agent"])
+app.include_router(analytics_router, tags=["Analytics"])
 # --------------------------------------------------
 
 BASE_DIR = os.path.abspath(
@@ -171,6 +171,42 @@ async def startup_event():
         agent.retriever.retriever.reload_corpus()
     else:
         print("[Startup] ✨ All persistent documents are already indexed.")
+
+# --------------------------------------------------
+# Batch Query Endpoint (USP 2.1)
+# --------------------------------------------------
+from pydantic import BaseModel
+
+class BatchQueryRequest(BaseModel):
+    queries: list[str]
+    session_id: str = "batch_session"
+
+@app.post("/chat/batch")
+def batch_chat(req: BatchQueryRequest):
+    """
+    Query Batching (USP 2.1) - Process multiple queries sequentially.
+    Useful for bulk analysis or offline processing.
+    """
+    results = []
+    # USP 2.1: Simple sequential batching
+    # Optimization: Loading model once, processing multiple.
+    # Future optimization: Pack prompts into single context.
+    from backend.api.agent_api import agent
+    
+    for q in req.queries:
+        try:
+            # We need to run the generator to completion
+            response_text = ""
+            # Use RAW mode for speed in batch
+            for chunk_str in agent.stream_query(req.session_id, q, mode="raw"):
+                 chunk = json.loads(chunk_str)
+                 if chunk["type"] == "token":
+                     response_text += chunk["content"]
+            results.append({"query": q, "answer": response_text, "status": "success"})
+        except Exception as e:
+            results.append({"query": q, "error": str(e), "status": "failed"})
+        
+    return {"results": results}
 
 # --------------------------------------------------
 # Embedded server (DEPLOYMENT SAFE)

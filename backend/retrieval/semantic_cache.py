@@ -5,6 +5,7 @@ import time
 import hashlib
 from typing import Optional, Dict
 from backend.utils.logger import RakshaLogger
+from backend.utils.model_loader import get_model_path
 
 class SemanticCache:
     """
@@ -14,11 +15,11 @@ class SemanticCache:
     Latency: ~50ms vs ~3-5s for full RAG.
     """
     
-    def __init__(self, collection_name="semantic_cache"):
+    def __init__(self, collection_name="semantic_cache_bge"):
         self.client = QdrantClient(host="localhost", port=6333)
         self.collection_name = collection_name
-        # Using a lightweight model for cache lookup speed
-        self.encoder = SentenceTransformer('all-MiniLM-L6-v2') 
+        # Using BAAI to match ingestion model (standardization for offline)
+        self.encoder = SentenceTransformer(get_model_path('BAAI/bge-base-en-v1.5'), device="cuda") 
         self._init_collection()
         RakshaLogger.info("Cache", "🚀 Semantic Cache Initialized")
 
@@ -28,7 +29,7 @@ class SemanticCache:
         except:
             self.client.create_collection(
                 collection_name=self.collection_name,
-                vectors_config=VectorParams(size=384, distance=Distance.COSINE)
+                vectors_config=VectorParams(size=768, distance=Distance.COSINE)
             )
 
     def lookup(self, query: str, threshold: float = 0.95) -> Optional[Dict]:

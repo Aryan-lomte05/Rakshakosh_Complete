@@ -15,6 +15,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
+from backend.utils.model_loader import get_model_path
 
 
 class EnhancedPDFIngestion:
@@ -29,8 +30,8 @@ class EnhancedPDFIngestion:
         self.qdrant_url = qdrant_url
         self.collection_name = collection_name
         
-        print(f"Loading embedding model...")
-        self.embed_model = SentenceTransformer(embed_model)
+        print(f"Loading embedding model on GPU (if available)...")
+        self.embed_model = SentenceTransformer(get_model_path(embed_model), device="cuda")
         self.vector_size = self.embed_model.get_sentence_embedding_dimension()
         
         print(f"Connecting to Qdrant...")
