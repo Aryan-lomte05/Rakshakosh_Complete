@@ -30,3 +30,19 @@ def get_model_path(model_name: str) -> str:
     
     RakshaLogger.warning("ModelLoader", f"⚠️ Local model not found: {local_path}. Trying online download (will fail if air-gapped)...")
     return model_name
+
+def get_device() -> str:
+    """
+    Returns 'cuda' if available, else 'cpu'.
+    Prevents crash on CPU-only machines.
+    """
+    try:
+        import torch
+        if torch.cuda.is_available():
+            RakshaLogger.info("ModelLoader", "🚀 CUDA GPU Detected & Enabled")
+            return "cuda"
+        else:
+            RakshaLogger.warning("ModelLoader", "⚠️ CUDA not found. Custom PyTorch-CUDA build might be missing. Running on CPU.")
+            return "cpu"
+    except ImportError:
+        return "cpu"

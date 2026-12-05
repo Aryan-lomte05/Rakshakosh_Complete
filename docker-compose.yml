@@ -1,0 +1,101 @@
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  # ==========================================
+  # 1. CORE AI BACKEND (FastAPI)
+  # ==========================================
+  rakshakosh-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rakshakosh-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - VECTOR_DB_HOST=http://qdrant:6333
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ./backend/uploads_fresh:/app/backend/uploads_fresh
+      - ./backend/test_docs:/app/backend/test_docs
+      - ./backend/data:/app/backend/data
+      - ./backend/security:/app/backend/security
+    depends_on:
+      - qdrant
+      - ollama
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - rakshakosh-net
+
+  # ==========================================
+  # 2. VECTOR DATABASE (Qdrant)
+  # ==========================================
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: rakshakosh-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - rakshakosh-net
+
+  # ==========================================
+  # 3. LOCAL LLM ENGINE (Ollama)
+  # ==========================================
+  # Note: Requires pulling the model manually after startup: `docker exec -it rakshakosh-ollama ollama run phi3`
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rakshakosh-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+    # Uncomment if using GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - rakshakosh-net
+
+  # ==========================================
+  # 4. SECURE FRONTEND (React / Vite)
+  # ==========================================
+  frontend:
+    # Requires a frontend Dockerfile to be built or a pre-built image
+    # Assuming standard Node.js builder for Vite
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod # You may need to create this
+    container_name: rakshakosh-frontend
+    ports:
+      - "3000:80" # Nginx serves on 80 internally
+    depends_on:
+      - rakshakosh-api
+    restart: unless-stopped
+    logging: *default-logging
+    networks:
+      - rakshakosh-net
+
+volumes:
+  qdrant_storage:
+  ollama_storage:
+
+
+networks:
+  rakshakosh-net:
+    driver: bridge

@@ -20,12 +20,13 @@ class ContextBuilder:
         if matched_chunks:
             context_blocks.append("=== MOST RELEVANT PASSAGES ===")
             for c in matched_chunks:
-                block = f"[{c['doc_name']} | Page {c['page_start']}]\n{c['text']}"
+                content = c.get("parent_text") or c.get("text", "")
+                block = f"[{c['doc_name']} | Page {c['page_start']}]\n{content}"
                 context_blocks.append(block)
                 citations.append({
                     "source": c["doc_name"],
                     "page": c["page_start"],
-                    "quote": c["text"][:200],
+                    "quote": content[:200],
                     "is_primary": True
                 })
         
@@ -33,12 +34,13 @@ class ContextBuilder:
         if neighbor_chunks:
             context_blocks.append("\n=== SUPPORTING CONTEXT ===")
             for c in neighbor_chunks[:5]:  # Limit to 5 neighbors
-                block = f"[{c['doc_name']} | Page {c['page_start']}]\n{c['text']}"
+                content = c.get("parent_text") or c.get("text", "")
+                block = f"[{c['doc_name']} | Page {c['page_start']}]\n{content}"
                 context_blocks.append(block)
                 citations.append({
                     "source": c["doc_name"],
                     "page": c["page_start"],
-                    "quote": c["text"][:200],
+                    "quote": content[:200],
                     "is_primary": False
                 })
 

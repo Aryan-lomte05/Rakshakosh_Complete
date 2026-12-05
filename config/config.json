@@ -7,5 +7,24 @@
   "network": {
     "backend_host": "127.0.0.1",
     "backend_port": 8000
+  },
+  "vector_db": {
+    "collection_name": "fresh_test",
+    "host": "http://localhost:6333",
+    "embedding_model": "backend/models/bge-base-en-v1.5",
+    "rerank_model": "backend/models/ms-marco-MiniLM-L-6-v2"
+  },
+  "llm": {
+    "default_model": "phi3",
+    "fallback_models": [
+      "llama3.1:8b",
+      "llama3.1"
+    ]
+  },
+  "rag": {
+    "chunk_size": 150,
+    "chunk_overlap": 30,
+    "prose_chunk_size": 600,
+    "prose_chunk_overlap": 100
   }
 }

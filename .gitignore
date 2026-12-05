@@ -1,0 +1,56 @@
+# Debug directories
+backend/debug_chunks/
+backend/temp_ingest/
+
+# Data directories
+backend/data/
+backend/test_docs/*.enc
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Qdrant storage
+qdrant_storage/
+
+# Models (large files)
+backend/models/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# --- Reproducible / large (re-download or rebuild) ---
+env/
+env.zip
+venv/
+.venv/
+node_modules/
+dist/
+models/
+vector_db/
+
+# --- Personal / sensitive data: kept locally only, never pushed (public repo) ---
+*.pdf
+*.enc
+vault/
+logs/
+backend/logs/
+backend/prod_docs/
+backend/uploads_fresh/
+backend/backend/
+backend/debug_dump*.json
+*.env
+.env*
+
+# --- Debug output ---
+chunk_*.txt
+debug_output.txt
+key_query_result.txt
+loadbalancer_text.txt

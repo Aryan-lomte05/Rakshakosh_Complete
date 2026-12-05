@@ -15,6 +15,20 @@ class ChatRequest(BaseModel):
     session_id: str = "default_session"
     mode: str = "raw"  # Answer mode: raw, structured, exam, study, debug
 
+class ModelConfigRequest(BaseModel):
+    model_name: str # "phi3" or "llama3.1:8b"
+
+@router.post("/config/model")
+def set_model(req: ModelConfigRequest):
+    """Switch the active AI model (Phi-3 vs Llama 3)"""
+    new_model = agent.set_model(req.model_name)
+    return {"status": "success", "current_model": new_model}
+
+@router.get("/config/model")
+def get_model():
+    """Get the currently active AI model"""
+    return {"current_model": agent.current_model}
+
 
 @router.post("/chat/stream")
 def chat_stream(req: ChatRequest):

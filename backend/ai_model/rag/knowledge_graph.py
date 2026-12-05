@@ -3,6 +3,7 @@ import json
 import networkx as nx
 from langchain_ollama import OllamaLLM
 from backend.utils.logger import RakshaLogger
+from backend.utils.config_loader import CONFIG
 
 class KnowledgeGraphBuilder:
     """
@@ -11,7 +12,7 @@ class KnowledgeGraphBuilder:
     """
     
     def __init__(self):
-        self.llm = OllamaLLM(model="phi3")
+        self.llm = OllamaLLM(model=CONFIG["llm"]["default_model"])
         self.graph = nx.DiGraph()
         self.save_path = "backend/data/knowledge_graph.json"
 

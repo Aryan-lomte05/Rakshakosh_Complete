@@ -5,7 +5,9 @@ import time
 import hashlib
 from typing import Optional, Dict
 from backend.utils.logger import RakshaLogger
-from backend.utils.model_loader import get_model_path
+from backend.utils.model_loader import get_model_path, get_device
+
+import uuid
 
 class SemanticCache:
     """
@@ -19,7 +21,7 @@ class SemanticCache:
         self.client = QdrantClient(host="localhost", port=6333)
         self.collection_name = collection_name
         # Using BAAI to match ingestion model (standardization for offline)
-        self.encoder = SentenceTransformer(get_model_path('BAAI/bge-base-en-v1.5'), device="cuda") 
+        self.encoder = SentenceTransformer(get_model_path('BAAI/bge-base-en-v1.5'), device=get_device()) 
         self._init_collection()
         RakshaLogger.info("Cache", "🚀 Semantic Cache Initialized")
 
@@ -62,13 +64,14 @@ class SemanticCache:
         """
         try:
             vector = self.encoder.encode(query).tolist()
-            doc_id = hashlib.sha256(query.encode()).hexdigest()
+            query_hash = hashlib.sha256(query.encode()).hexdigest()
+            doc_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, query_hash))
             
             self.client.upsert(
                 collection_name=self.collection_name,
                 points=[
                     PointStruct(
-                        id=doc_id, # Using hash of query as ID
+                        id=doc_id, # Using UUID5 based on query hash
                         vector=vector,
                         payload={"query": query, "response": response, "timestamp": time.time()}
                     )

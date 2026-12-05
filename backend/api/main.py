@@ -11,9 +11,13 @@ backend_dir = os.path.dirname(current_dir)
 root_dir = os.path.dirname(backend_dir)
 sys.path.append(root_dir)
 
-from backend.api.agent_api import router as agent_router # Import agent router
-from backend.api.ingestion_api import router as ingestion_router # Import ingestion router
-from backend.api.analytics_api import router as analytics_router # Import analytics router
+from backend.api.agent_api import router as agent_router
+from backend.api.ingestion_api import router as ingestion_router
+from backend.api.analytics_api import router as analytics_router
+try:
+    from backend.auth.auth_api import router as auth_router # Integrated RBAC
+except ImportError:
+    auth_router = None
 
 # --------------------------------------------------
 # App init
@@ -32,8 +36,12 @@ app.add_middleware(
 
 app.include_router(ingestion_router, tags=["Ingestion"])  # No prefix - /ingest works directly
 app.include_router(agent_router, tags=["Agent"])
+print("[DEBUG] Agent Router Included")
 app.include_router(analytics_router, tags=["Analytics"])
-# --------------------------------------------------
+
+if auth_router:
+    app.include_router(auth_router, tags=["Auth & RBAC"])
+    print("[DEBUG] Auth & RBAC Router Included")
 
 BASE_DIR = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..")
@@ -99,10 +107,11 @@ async def health():
 @app.on_event("startup")
 async def startup_event():
     """
-    Startup persistence check:
-    Scan backend/test_docs and ingest any missing files.
+    Startup event - no auto-restore.
+    User explicitly requested MANUAL INGESTION ONLY via frontend.
     """
-    print("[Startup] 📥 Scanning backend/test_docs for persistence...")
+    print("[Startup] ✅ Backend ready. Upload documents via frontend to ingest.")
+    return  # No auto-restore - manual ingestion only
     from backend.api.agent_api import agent
     from backend.ingestion.fast_ingestion import EnhancedPDFIngestion
     import hashlib
@@ -122,7 +131,8 @@ async def startup_event():
         existing_set = set()
 
     # Re-use ingestion engine (same settings as API)
-    ingestion_engine = EnhancedPDFIngestion(collection_name="lollllll")
+    from backend.utils.config_loader import CONFIG as LOADED_CONFIG
+    ingestion_engine = EnhancedPDFIngestion(collection_name=LOADED_CONFIG["vector_db"]["collection_name"])
     
     count = 0
     for filename in os.listdir(test_docs_dir):

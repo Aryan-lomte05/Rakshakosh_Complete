@@ -16,8 +16,27 @@ class DuplicateDetector:
     2. Embedding similarity for near-duplicates (future)
     """
     
-    def __init__(self, hash_store_path="backend/data/document_hashes.json"):
-        self.hash_store_path = hash_store_path
+    def __init__(self, hash_store_path=None):
+        if hash_store_path is None:
+            # Use absolute path relative to this file to avoid CWD issues
+            base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            # This should point to RAKSHAKOSH_LOCAL/backend/data/document_hashes.json
+            # __file__ = backend/ingestion/duplicate_detector.py
+            # dirname = backend/ingestion
+            # dirname(dirname) = backend
+            # But wait, backend package is usually inside root. 
+            # If structure is RAKSHAKOSH_LOCAL/backend/ingestion/duplicate_detector.py:
+            # dirname = ingestion
+            # dirname = backend
+            # So os.path.join(backend_dir, "data", "document_hashes.json")
+            
+            # Let's be safer: get 'backend' dir
+            current_dir = os.path.dirname(os.path.abspath(__file__)) # .../backend/ingestion
+            backend_dir = os.path.dirname(current_dir) # .../backend
+            self.hash_store_path = os.path.join(backend_dir, "data", "document_hashes.json")
+        else:
+            self.hash_store_path = hash_store_path
+            
         self.hashes = self._load_hashes()
     
     def _load_hashes(self) -> dict:
@@ -71,3 +90,19 @@ class DuplicateDetector:
     def get_all_registered(self) -> list[str]:
         """Get list of all registered document names."""
         return list(self.hashes.values())
+    
+    def unregister_document(self, filename: str) -> bool:
+        """Remove a document from the hash registry when deleted."""
+        # Find and remove hash by filename
+        hash_to_remove = None
+        for h, name in self.hashes.items():
+            if name == filename:
+                hash_to_remove = h
+                break
+        
+        if hash_to_remove:
+            del self.hashes[hash_to_remove]
+            self._save_hashes()
+            RakshaLogger.info("Ingestion", f"🗑️ Unregistered hash for: {filename}")
+            return True
+        return False

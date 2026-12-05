@@ -67,7 +67,14 @@ class OllamaClient:
                 json={
                     "model": self.model_name,
                     "prompt": prompt,
-                    "stream": True # Enable streaming
+                    "stream": True, # Enable streaming
+                    "options": {
+                        "num_predict": 512,
+                        "temperature": 0.1,  # Lower temp = faster deterministic generation
+                        "top_k": 10,         # Limit softmax sampling size for speed
+                        "top_p": 0.5,        # Shave off long-tail probabilities
+                        "num_ctx": 4096      # Bounded context window
+                    }
                 },
                 stream=True,
                 timeout=120 # Increased to 120s for CPU start

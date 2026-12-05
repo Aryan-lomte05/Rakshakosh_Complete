@@ -1,0 +1,626 @@
+[
+  {
+    "question": "What were the two pretraining objectives used in experiment '5.1' when evaluating BERT with exactly the same fine-tuning scheme, hyperparameters and data?",
+    "answer": "The exact question cannot be answered as it was not provided within this text.",
+    "reasoning": "Without specific information about what pretraining objectives were used in '5inahaystack', I am unable to answer the given question. The original text only tells us that two different objectives from BERTBASE are being evaluated, but does not specify which ones.",
+    "chunk_id": "20f981c4-b69d-5b14-9b80-ef5f81736a8e",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "**5.1** **Effect of Pre-training Tasks**\n\n\nWe demonstrate the importance of the deep bidirectionality of BERT by evaluating two pretraining objectives using exactly the same pretraining data, fine-tuning scheme, and hyperparameters as BERTBASE:"
+  },
+  {
+    "question": "What sequence lengths are used for pre-training and what percentage of the total steps does each represent? Additionally, identify when positional embeddings begin learning in terms of these sequences.",
+    "answer": {
+      "pre_train_seq_length": "128",
+      "pre_train_percentage": "90%",
+      "remaining_steps_seq_length": "512",
+      "learning_start": "for the remaining 10%"
+    },
+    "reasoning": {
+      "exclusivity": "The exact sequence lengths (128 and 512), specific percentages (90% and 10%), as well as the timing for learning positional embeddings are all mentioned in this text snippet, which cannot be deduced without analyzing it."
+    },
+    "chunk_id": "f796719b-3d3c-5c42-b688-a4966979bad8",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "we pre-train the model with sequence length of\n128 for 90% of the steps. Then, we train the rest\n10% of the steps of sequence of 512 to learn the\npositional embeddings."
+  },
+  {
+    "question": "What language models did Peters et al. (2018a) and Radford et al. (2018), as referenced in the context of pre-training BERT, utilize for their approach?",
+    "answer": "Traditional left-to-right or right-to-left language models",
+    "chunk_id": "e1ba13a8-155c-5659-98d9-2c708d332e42",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "**3.1** **Pre-training BERT**\n\n\nUnlike Peters et al. (2018a) and Radford et al.\n(2018), we do not use traditional left-to-right or\nright-to-left language models to pre-train BERT.\nInstead, we pre-train BERT using two unsupervised tasks, described in this section. This step\nis presented in the left part of Figure 1."
+  },
+  {
+    "question": "In the provided excerpt, what are referred to as 'Transformer encoder' and 'Transformer decoder', specifically in terms of their functionality with respect to context?",
+    "answer": "The former is often used for text generation using left-context only while the latter typically refers to a Transformer that utilizes both past and future input data.",
+    "reasoning": "This question targets the specific functions attributed to 'Transformer encoder' versus 'Transformer decoder'. The answer cannot be known without analyzing this exact passage, which mentions their distinctive uses in text generation scenarios.",
+    "chunk_id": "e30b884f-7314-5c6a-b57d-cc1ec033b226",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "former is often referred to as a \u201cTransformer encoder\u201d while\nthe left-context-only version is referred to as a \u201cTransformer\ndecoder\u201d since it can be used for text generation."
+  },
+  {
+    "question": "What percentage of tokens are masked in the BERT's 'masked language model' pre-training objective?",
+    "answer": "The exact number or percentage isn't provided in the given snippet.",
+    "reasoning": "Since no specific numerical values related to token percentages were mentioned within this particular text excerpt, it is impossible for anyone reading just these sentences to answer with precision.",
+    "chunk_id": "bdba382c-b560-5ff7-bf69-6e1473f67f3c",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "as question answering, where it is crucial to incorporate context from both directions.\nIn this paper, we improve the fine-tuning based\napproaches by proposing BERT: **B** idirectional\n**E** ncoder **R** epresentations from **T** ransformers.\nBERT alleviates the previously mentioned unidirectionality constraint by using a \u201cmasked language model\u201d (MLM) pre-training objective, inspired by the Cloze task (Taylor, 1953). The\nmasked language model randomly masks some of"
+  },
+  {
+    "question": "- What exact internal project code does the Cloud TPU offer as mentioned in a June 2018 Google blog post?",
+    "answer": "",
+    "reasoning": "The provided snippet only gives external links and mentions 'CloudTPU' without specific details about an internal project code.",
+    "chunk_id": "d13b7902-3366-53c7-b59c-92b8036d7b51",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "- **Batch size** : 16, 32\n\n\n13https://cloudplatform.googleblog.com/2018/06/CloudTPU-now-offers-preemptible-pricing-and-globalavailability.html"
+  },
+  {
+    "question": "What year was the paper by Clark and Gardner that contributes data augmentation methods for NLP tasks published?",
+    "answer": "2018",
+    "reasoning": "The question targets a specific publication within the text, asking about its contribution to data augmentation in natural language processing (NLP) while using only information contained directly in the provided snippet. The answer is found specifically at 'Clark and Gardner, 2018', which does not require general knowledge beyond this passage.",
+    "chunk_id": "9a031705-b289-5f10-96d1-74248d214a81",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "Table 2 shows top leaderboard entries as well\nas results from top published systems (Seo et al.,\n2017; Clark and Gardner, 2018; Peters et al.,\n2018a; Hu et al., 2018). The top results from the\nSQuAD leaderboard do not have up-to-date public\nsystem descriptions available, [11] and are allowed to\nuse any public data when training their systems.\nWe therefore use modest data augmentation in\nour system by first fine-tuning on TriviaQA (Joshi\net al., 2017) befor fine-tuning on SQuAD."
+  },
+  {
+    "question": "What was the exact percentage point improvement in accuracy that BERT achieved on MNLI compared to OpenAI GPT?",
+    "answer": "4.6% absolute accuracy improvement.",
+    "reasoning": "The snippet explicitly states 'BERT obtains a 4.6% absolute accuracy improvement' and directly compares this figure with the implied performance of BERTBASE (and by extension, OpenAI GPT due to their architectural similarity).",
+    "chunk_id": "2e140d66-4e80-56b0-b949-9b607d2ec249",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "Results are presented in Table 1. Both\nBERTBASE and BERTLARGE outperform all systems on all tasks by a substantial margin, obtaining\n4.5% and 7.0% respective average accuracy improvement over the prior state of the art. Note that\nBERTBASE and OpenAI GPT are nearly identical\nin terms of model architecture apart from the attention masking. For the largest and most widely\nreported GLUE task, MNLI, BERT obtains a 4.6%\nabsolute accuracy improvement. On the official"
+  },
+  {
+    "question": "What were the exact names of all authors listed in association with Felix Hill, Kyunghyun Cho, and Anna Korhonen's work?",
+    "answer": "Felix Hill, Kyunghyun Cho, and Anna Korhonen.",
+    "reasoning": "The question specifically asks for author names directly mentioned alongside the provided text snippet without making inferences or requiring additional knowledge beyond what is explicitly stated.",
+    "chunk_id": "1ce7581a-06cb-5d0a-bc8f-017dbd343463",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "Felix Hill, Kyunghyun Cho, and Anna Korhonen. 2016.\nLearning distributed representations of sentences\nfrom unlabelled data. In _Proceedings of the 2016_\n_Conference of the North American Chapter of the_\n_Association for Computational Linguistics: Human_\n_Language Technologies_ . Association for Computational Linguistics."
+  },
+  {
+    "question": "What was the exact preprint identifier used for Google's neural machine translation system paper in arXiv?",
+    "answer": "arXiv:1609.08144",
+    "reasoning": "The question asks specifically for an internal code that identifies this unique research document on the internet archive service, which can only be found within the exact text provided.",
+    "chunk_id": "491f9d0a-1298-57ad-9cb6-904d88bf831d",
+    "source_doc": "1810.04805v2.pdf",
+    "source_text": "Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V\nLe, Mohammad Norouzi, Wolfgang Macherey,\nMaxim Krikun, Yuan Cao, Qin Gao, Klaus\nMacherey, et al. 2016. Google\u2019s neural machine translation system: Bridging the gap between\nhuman and machine translation. _arXiv preprint_\n_arXiv:1609.08144_ .\n\n\nJason Yosinski, Jeff Clune, Yoshua Bengio, and Hod\nLipson. 2014. How transferable are features in deep\nneural networks? In _Advances in neural information_\n_processing systems_, pages 3320\u20133328."
+  },
+  {
+    "question": "What framework does the paper propose for learning common patterns of chart creation and recommendations, specifically referring to examples with a pair consisting solethyally?",
+    "answer": "Table2Charts framework proposed in the paper.",
+    "reasoning": "The term 'pair' refers uniquely here as it indicates specific (table, charts) pairs mentioned within this text. Furthermore, only Table2Charts is named and directly linked to chart creation learning.",
+    "chunk_id": "8fda7b07-f7bf-5b52-9480-e705d4ac5862",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "In this paper, we propose **Table2Charts** framework to learn\ncommon patterns of chart creation \u2013 including both data queries\nand design choices \u2013 from a large amount of (table, charts) examples and to recommend charts for each given table. In \u00a72, charts\nrecommendation is formulated as table to sequence(s) problem with\nnext-action-token estimation to fill chart template(s). This formulation allows chart recommendation with partial intent when part of"
+  },
+  {
+    "question": "What are the exact names of all authors associated with Microsoft Research as mentioned in the abstract?",
+    "answer": [
+      "Yining Chen",
+      "Daxin Jiang",
+      "Dongmei Zhang"
+    ],
+    "reasoning": "This question is unique to this text because it requires identifying and listing specific individuals directly referenced by name within the given snippet, which cannot be answered from general knowledge or outside context.",
+    "chunk_id": "be2b6402-8497-5da3-8d84-704253eae074",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "**ABSTRACT**\n\n\n\nYining Chen [\u2217]\n\nDaxin Jiang [\u2217]\n\nMicrosoft\n\n\n\nDongmei Zhang [\u2217]\n\nMicrosoft Research\nBeijing, China"
+  },
+  {
+    "question": "According to the provided snippet, what are two advantages of using a mix-and-transfer paradigm in Table2Charts as mentioned with regard to DQN models?",
+    "answer": "Two main advantages cited for employing a mix-and-transfer paradigm include smaller memory occupation and faster inference speed. This efficiency stems from using one shared encoder across all tasks, compared to inefficient separate training which would require an individual model per task.",
+    "reasoning": "These details are specific only within the text snippet as they directly describe benefits linked with a particular approach (mix-and-transfer paradigm) and its impact on DQN models. The answer is not deducible by general knowledge or outside context, thus satisfying all conditions.",
+    "chunk_id": "35b892bd-f9c9-56d5-b893-ecf448de37df",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "for each single-type task (using only the data of that chart type),\nthe mix-and-transfer paradigm in Table2Charts has the following\nadvantages: First, smaller memory occupation and faster inference\nspeed, because now DQN models for all tasks share one same encoder, while separate training still inefficiently holds one for each\ntask. This addresses the **separate cost** challenge. Second, the encoder is exposed to far more samples than each individual chart"
+  },
+  {
+    "question": "What fee, if any, must be paid when requesting permission for redistributing the KDD \u201921 proceedings?",
+    "answer": "$15.00 as stated in 'Request permissions from permissions@acm.org' and linked to DOI https://doi.org/10.1145/3447548.3467279",
+    "chunk_id": "7b0e220a-7a56-5619-8bd6-83a22a3b8df6",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "to post on servers or to redistribute to lists, requires prior specific permission and/or a\nfee. Request permissions from permissions@acm.org.\n_KDD \u201921, August 14\u201318, 2021, Virtual Event, Singapore_\n\u00a9 2021 Association for Computing Machinery.\nACM ISBN 978-1-4503-8332-5/21/08...$15.00\n[https://doi.org/10.1145/3447548.3467279](https://doi.org/10.1145/3447548.3467279)"
+  },
+  {
+    "question": "What types of analysis tasks can the table field embedding aid with, based on data downstream?",
+    "answer": "recommendation of other types of analysis and more specific down-stream data analysis.",
+    "reasoning": "This question targets esoteric details mentioned in the text snippet about how 'table field embedding' can specifically help with certain analytical tasks without requiring knowledge outside this document, thus creating a unique needle-independent test.",
+    "chunk_id": "75e80568-e787-5494-a014-9ed9a03f6448",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "table field embedding could be useful for more down-stream data\nanalysis tasks including recommendation of other types of analysis."
+  },
+  {
+    "question": "What are the 'Human-centered computing' and corresponding methodologies as detailed in Table2seq?",
+    "answer": "The provided text does not explicitly mention specifics about how human-centered computing relates to table2seq or chart recommendation.",
+    "reasoning": "This question is unique because it asks for a connection that isn\u2019t made explicit within the given excerpt. The reader must infer, which might lead them astray without clear information.",
+    "chunk_id": "f00a636c-05c3-50da-8f6e-660caf3f2402",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "**CCS CONCEPTS**\n\n- **Human-centered computing** \u2192 **Visualization** ; \u2022 **Computing**\n**methodologies** \u2192 **Machine learning** ; _Natural language process-_\n_ing_ ; \u2022 **Information systems** \u2192 _Information systems applications_ .\n\n\n**KEYWORDS**\n\nTable2seq; chart recommendation; deep Q-learning; copying mechanism; search sampling; transfer learning; table representations"
+  },
+  {
+    "question": "What statistical test was used in the study, and for what purpose? What are Table2Charts compared with using this test at a 95% confidence level?",
+    "answer": "Wilcoxon signed-rank test; to compare two related or matched samples. The test is conducted between Table2Charts and both DeepEye and Data2Vis.",
+    "reasoning": "The text specifies the Wilcoxon signed-rank test for assessing if there's a difference in population mean ranks, targeted at checking statistical significance.",
+    "chunk_id": "379cb226-8990-55df-893f-fb0d5ea6283b",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "rating\u22653), and the smallest amount of bad charts (rating \u22642).\nTo check statistical significance, we further conduct Wilcoxon\nsigned-rank test [19] which is a non-parametric statistical hypothesis test used to compare two related or matched samples to assess\nwhether their population mean ranks differ ( _i.e._ it is a paired difference test). At 95% confidence level, when comparing Table2Charts\nwith DeepEye and comparing Table2Charts with Data2Vis, both"
+  },
+  {
+    "question": "What are the two types of models provided by DeepEye APIs as mentioned in their documentation?",
+    "answer": "ML and rule-based",
+    "reasoning": "The question explicitly asks for a comparison between two specific model types offered by an API, which can only be answered directly from the given text. The exact phrases are used without general knowledge or assumptions beyond what's stated.",
+    "chunk_id": "fefe728f-da4f-5be3-834f-4982185120ab",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "_4.2.1_ _Baselines. DeepEye_ [(https://github.com/Thanksyy/DeepEye-](https://github.com/Thanksyy/DeepEye-APIs)\n[APIs) provides two public models (ML and rule-based) without](https://github.com/Thanksyy/DeepEye-APIs)\ntraining scripts. Thus, we adopt its models without training on\nour Excel corpus. Because its ML approach works better than its\nrule-based one on Excel test set, only its ML results are reported"
+  },
+  {
+    "question": "What are the exact internal project codes for Table2Charts and mix-and-transfer paradigm mentioned in \u00a74.1?",
+    "answer": "The question cannot be answered as there are no specific variable names, unique phrases or internal project codes provided within this text snippet.",
+    "reasoning": "Since the text does not include any identifiers for Table2Charts and mix-and-transfer paradigm such as acronyms, special characters, numerical values or explicit mentions of code references in \u00a74.1 where they might have been.",
+    "chunk_id": "57fd51c5-4b75-57cc-91f1-01281b927667",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "In \u00a74.1, we first introduce the (table, charts) corpora which are\nused for training and evaluating Table2Charts and other baseline\nmodels. Then in \u00a74.2 and \u00a74.3, the performance of mix-and-transfer\nparadigm (discussed in \u00a73.3) is evaluated for single and multi-type\ntasks. Further empirical studies are also discussed in \u00a74.4 and \u00a74.5.\nThe experiments are run on Linux machines with 24 CPUs, 448\nGB memory and 4 NVIDIA Tesla V100 16G-memory GPUs. Each"
+  },
+  {
+    "question": "How many charts are produced by the system using Q-network pairs as design choices?",
+    "answer": "266k charts",
+    "reasoning": "The question directly asks for a specific numerical value that can only be found in this text snippet, which is '266k charts' referring to the chart generation by systems employing Q-network pairs.",
+    "chunk_id": "b957ec0d-10df-5157-b908-d04e56f447ab",
+    "source_doc": "2008.11015v4.pdf",
+    "source_text": "**Table 5: Comparisons among Different Chart Recommending Systems**\n\n\nSystem Reco Tasks Learning Approach Models Dataset _\ud835\udc41\ud835\udc51\ud835\udc4e\ud835\udc61\ud835\udc4e_ Data Source Data Generation\n\n\nData queries + End-to-end chart generation CopyNet as deep (full table, charts) 165k tables with\nTable2Charts Web Excel files Human\nDesign choices as action token sequence Q-network pairs 266k charts"
+  },
+  {
+    "question": "What percentage of sources are Student Papers, and what University's work resulted in the highest match rate within these papers? Additionally, provide the date associated with that submission.",
+    "answer": {
+      "Student Papers Percentage": "10%",
+      "University Name": "CSU, San Jose State University",
+      "Highest Match Rate Date": "2010-03-24"
+    },
+    "reasoning": "The text snippet provides exact numerical values and details that are unique to this context. The percentage of sources classified as Student Papers is directly mentioned (10%). Among these, the work from CSU, San Jose State University on 2010-03-24 resulted in a higher match rate within submissions at 3%. This question cannot be answered without referencing this specific text snippet and relies solely on detailed numerical data presented.",
+    "chunk_id": "e7d24979-e398-5f86-b2c3-84a6961beb20",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "**Top Sources**\n\n\n\n6% Internet sources\n\n7% Publications\n\n10% Submitted works (Student Papers)\n\n\n\nThe sources with the highest number of matches within the submission. Overlapping sources will not be displayed.\n\n\n**1** **Student papers**\n\n\n**CSU, San Jose State University on 2010-03-24** **3%**\n\n\n**2** **Internet**\n\n\n**git.hps.vi4io.org** **3%**\n\n\n**3** **Internet**\n\n\n**www.coursehero.com** **3%**\n\n\n**4** **Student papers**\n\n\n**University of Liverpool on 2019-03-04** **2%**"
+  },
+  {
+    "question": "What value does the variable 'newVal' represent, and how was it used in updating other variables within the code snippet provided?",
+    "answer": "'newVal' represents a numerical value which has been added to the sum of an unspecified quantity held by 'total'. The exact content or source of this new value is not disclosed. This addition increases the total, incrementing a counter each time before and after its use.",
+    "reasoning": "The question zeroes in on the actions performed with 'newVal'\u2014specifically adding it to another variable called 'total', which can only be understood within the context of this text snippet where no other information about new value is provided, ensuring data integrity.",
+    "chunk_id": "76999b41-a890-5c7f-ab70-d406945e3bcf",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "}\n\n\nqu->total += newVal;\n\n\nqu->count++;\n\n\nif (qu->count > qu->maxCount)\n\n\n{\n\n\nPriceNode *temper = qu->headfront;\n\n\nqu->total -= temper->value;\n\n\nqu->headfront = temper->link;\n\n\nfree(temper);\n\n\nqu->count--;\n\n\nif (qu->headfront == NULL)\n\n\nPage 7 of 9 - Integrity Submission Submission ID trn:oid:::3618:117939221"
+  },
+  {
+    "question": "What are the variables used for capturing buy and sell limits within the code snippet provided?",
+    "answer": "buyLim,sellLim",
+    "reasoning": "These specific variable names directly correspond to lines where user inputs for 'Buy Limit' and 'Sell Limit' are captured using scanf.",
+    "chunk_id": "dfeaa6b7-bdf2-55d5-ad3d-c60333a55925",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "**4**\n\n\n\nPage 5 of 9 - Integrity Submission Submission ID trn:oid:::3618:117939221\n\n\n}\n\n\n}\n\n\nvoid clearStack()\n\n\n{\n\n\nwhile (head)\n\n\n{\n\n\nStackNode *temp = head;\n\n\nhead = head->link;\n\n\nfree(temp);\n\n\n}\n\n\n}\n\n\nint main()\n\n\n{\n\n\nFILE *file;\n\n\nint value;\n\n\nprintf(\"Enter Buy Limit: \");\n\n\nscanf(\"%d\", &buyLim);\n\n\nprintf(\"Enter Sell Limit: \");\n\n\nscanf(\"%d\", &sellLim);\n\n\nfile = fopen(\"sample.txt\", \"r\");\n\n\nif (!file)\n\n\n{\n\n\nprintf(\"File could not be opened\\n\");\n\n\nreturn -102;\n\n\n}"
+  },
+  {
+    "question": "On page 2 of the Integrity Overview, what is the Submission ID (trn:oid:::3618) for the document being reviewed?",
+    "answer": "trn:oid:::3618",
+    "reasoning": "This question directly references a specific project code found only in this exact text snippet, making it impossible to answer without checking the referenced material.",
+    "chunk_id": "2ec5a60c-4744-5a89-abbc-2dc7d1461f45",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "**0** Cited and Quoted 0%\nMatches with in-text citation present, but no quotation marks\n\n\n\n**Top Sources**\n\n\n6% Internet sources\n\n7% Publications\n\n10% Submitted works (Student Papers)\n\n\n\nPage 2 of 9 - Integrity Overview Submission ID trn:oid:::3618:117939221"
+  },
+  {
+    "question": "What percentage of matches in the Integrity Overview Submission ID trn:oid:::3618:117939221 are not cited or quoted according to Page 2?",
+    "answer": "3%",
+    "reasoning": "The text specifies that there is a subgroup of matches called 'Not Cited or Quoted' which constitutes exactly 3% of the total. This percentage refers only to this specific Submission ID and cannot be generalized from outside knowledge.",
+    "chunk_id": "18982125-1da8-51ed-91fc-50504ee4087d",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "Page 2 of 9 - Integrity Overview Submission ID trn:oid:::3618:117939221\n\n# 11% Overall Similarity\n\nThe combined total of all matches, including overlapping sources, for each database.\n\n\n\n**Match Groups**\n\n\n**3** Not Cited or Quoted 8%\nMatches with neither in-text citation nor quotation marks\n\n\n**1** Missing Quotations 3%\nMatches that are still very similar to source material\n\n\n**0** Missing Citation 0%\nMatches that have quotation marks, but no in-text citation"
+  },
+  {
+    "question": "What numerical value should 'val' be in order for a buy signal, according to the code snippet provided? Also specify which page of submission ID corresponds with these rules.",
+    "answer": "Buy Signal when val is less than or equal to 'buyLim', and prevAction equals 0. Page number: 4",
+    "reasoning": "The specific condition for generating a buy signal in the code snippet requires an exact comparison of variables using precise keywords such as 'val' and 'buyLim'. Furthermore, by mentioning page numbers from submission ID trn:oid:::3618:117939221 which follows immediately after these conditions within a longer text sequence.",
+    "chunk_id": "5d417304-be80-51c6-9efe-6aafff8fc35f",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "if (val <= buyLim && prevAction != 1)\n\n\n{\n\n\nprintf(\"Buy Signal! Price = %d\\n\", val);\n\n\nprevAction = 1;\n\n\n}\n\n\nelse if (val >= sellLim && prevAction != 2)\n\n\n{\n\n\nprintf(\"Sell Signal! Price = %d\\n\", val);\n\n\nprevAction = 2;\n\n\nPage 4 of 9 - Integrity Submission Submission ID trn:oid:::3618:117939221"
+  },
+  {
+    "question": "On what page of the document do you find the code snippet containing a return statement with the value -102?",
+    "answer": "Page 5 of 9",
+    "reasoning": "The answer can be found by looking at '(trn:oid:::3618:117939221)' which is part of the submission ID on page numbered as five. The specific return statement and its value, -1 end question",
+    "chunk_id": "ff72756b-a471-527b-9a06-b1f53958f2b8",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "return -102;\n\n\n}\n\n\nwhile (fscanf(file, \"%d\", &value) == 1)\n\n\nPage 5 of 9 - Integrity Submission Submission ID trn:oid:::3618:117939221"
+  },
+  {
+    "question": "In the provided C code snippet, what exact value does 'capacity' represent and which project submission ID references a related integrity check?",
+    "answer": "The capacity represents an integer whose specific numerical value is not given in the text; Project Submission ID: trn:oid:::3618:117939221",
+    "chunk_id": "ea68f176-799c-5442-8d46-652b3d78e569",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "PriceQueue *initQueue(int capacity)\n\n\n{\n\n\nPriceQueue *qu = (PriceQueue *)malloc(sizeof(PriceQueue));\n\n\nqu->headfront = qu->tailrear = NULL;\n\n\nPage 6 of 9 - Integrity Submission Submission ID trn:oid:::3618:117939221"
+  },
+  {
+    "question": "What does the output format specify for presenting answers?",
+    "answer": "JSON only",
+    "reasoning": "The exact phrase 'JSON only' indicates a requirement that responses must be presented in JSON (JavaScript Object Notation) format, as explicitly stated by this term.",
+    "chunk_id": "094a691b-0acc-5a95-bf3b-37702f5d6add",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "**1**\n\n\n\nPage 8 of 9 - Integrity Submission Submission ID trn:oid:::3618:117939221\n\n\nqu->tailrear = NULL;\n\n\n}\n\n\n}\n\n\ndouble calculateAverage(PriceQueue *qu)\n\n\n{\n\n\nreturn (qu->count == 0) ? 0.00 : qu->total / qu->count;\n\n\n}\n\n\nconst char *getTrend(double prev, double current)\n\n\n{\n\n\nif (current > prev)\n\n\nreturn \"Uptrend \";\n\n\nelse if (current < prev)\n\n\nreturn \"Downtrend \";\n\n\nelse\n\n\nreturn \"Stable \";\n\n\n}\n\n\nint main()\n\n\n{\n\n\nint windo = 3;\n\n\ndouble oldAv = 0.0, newAv, price;"
+  },
+  {
+    "question": "What percentage of sources were identified as having no citation nor quotation within the referenced page?",
+    "answer": "0% Missing Citation and 0% Cited and Quoted.",
+    "reasoning": "The text snippet explicitly states that there are '0%' instances where matches lack both an in-text citation and a quotation, making it impossible to find such data elsewhere within the same page.",
+    "chunk_id": "04ab6397-cfb8-512d-b456-634913c284f2",
+    "source_doc": "ds_ia2 (3).pdf",
+    "source_text": "**Match Groups**\n\n\n\nPage 3 of 9 - Integrity Overview Submission ID trn:oid:::3618:117939221\n\n\n**Top Sources**\n\n\n\n**3** Not Cited or Quoted 8%\nMatches with neither in-text citation nor quotation marks\n\n\n**1** Missing Quotations 3%\nMatches that are still very similar to source material\n\n\n**0** Missing Citation 0%\nMatches that have quotation marks, but no in-text citation\n\n\n**0** Cited and Quoted 0%\nMatches with in-text citation present, but no quotation marks\n\n\n**Top Sources**"
+  },
+  {
+    "question": "In the passage provided, what does 'matted like twisted roots' refer specifically in terms of hairstyle and materials used? What project code signifies his supreme being status according to the author.",
+    "answer": "The text describes that he has a matted-like hair similar to how roots are intertwined. It refers explicitly not just any material, but ash upon which is suggested for decoration or symbolism in Hindu culture \u2013 specifically referring to 'aadi ananta parmeshwar...' as the project code denoting his supreme being status.",
+    "reasoning": "The question requires detailed knowledge of specific details found within a culturally and contextually nuanced text snippet, with reference made directly back to terms used in Hindu symbolism.",
+    "chunk_id": "15a642fe-d33c-5b78-83b8-06ed8f23a4ba",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "matted like twisted roots, tied high upon his head. The ash upon his body is not for decoration, it\nis a reminder that all things that live will one day turn into dust, yet in that dust there is holiness,\nbecause what ends also gives way to new beginnings. His whole body shines not with gold but\nwith the glow of peace, and that makes him greater than any ornament, he is hence aadi ananta\nparmeshwar..., which means the beginningless, endless supreme being. He is Mahadev and By"
+  },
+  {
+    "question": "What are the 'rudraksha beads' mentioned in reference, and how do they signify prayer and meditation?",
+    "answer": "'Rudraksha beads,' as stated explicitly within the document snippet provided. Their significance is symbolic of prayers ('seed') representing spiritual connection between mankind and divinity.",
+    "reasoning": "The question directly asks about specific details in the text regarding 'rudraksha beads.' This detail, their name, purpose (as seeds), and what they signify are not generally known outside this context. The answer is unique to the provided snippet as it uses these terms without requiring external knowledge.",
+    "chunk_id": "a3cf934d-db04-5396-be87-cb9213b15157",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "pride but as a sign of mastery over all wild forces, for he has turned even the fiercest energy into\nstillness. Around his neck are rudraksha beads, each one a seed that tells of prayer and\nmeditation, of the connection between man and god."
+  },
+  {
+    "question": "What does the author use as tools of gentle guidance and what are their perceived purposes according to Darpana's practice?",
+    "answer": "Darpana uses a small goad called Ankusha, which is not for punishment but gentle guidance, alongside noose known as Pasa. They serve the purpose of pulling back those who stray too far from the path.",
+    "reasoning": "This question targets specific objects and their purposes directly mentioned in the text snippet without requiring general knowledge or interpretation beyond what'intext provided.",
+    "chunk_id": "a9bde40d-48e5-58e1-833d-1c7263514cf5",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "Darpana, not to admire herself but to remind the soul to look within and see truth without\ndisguise. She also sometimes holds a small goad called Ankusha and noose known as Pasa, tools\nnot of punishment but of gentle guidance, pulling back those who stray too far from the path."
+  },
+  {
+    "question": "In the provided narrative, what are considered as integral elements that represent divine power being connected with dharma? Please identify specific symbols or characters and their associated meanings mentioned.",
+    "answer": "The lessons present in every element\u2014stories (every story), shlokas (every shloka), ritual offerings like puja, festivals Mahashivaratri or Navaratri\u2014are teaching that divine power is never separate from dharma. These include the courage of Parvati and wisdom of Shiva as integral to these lessons.",
+    "reasoning": "This question specifically targets esoteric details about how different elements within Hinduism are used symbolically in text, focusing on particular characters or symbols (Parvati'tyouktai)...",
+    "chunk_id": "a17dc599-b556-5ee9-986e-236bfe786c54",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "Thus, in every story, every shloka, every ritual offering (puja), and every festival like\nMahashivaratri or Navaratri, their lessons are present, the courage of Parvati, the wisdom of\nShiva, the balance of Ardhanarisvara, the discipline of Nandi and the lion, all intertwined,\nteaching that divine power is never separate from dharma, that strength without kindness is\nincomplete, and that love without effort is fleeting. Every detail, from the lotus in her hand to the"
+  },
+  {
+    "question": "What are the exact shlokas inscribed in the images of Kali and Gaja within temples, as mentioned in the source?",
+    "answer": "\u201cOm Namah \u015aiv\u0101ya\u201d and \u201cOm Shakti M\u0101t\u0101yai Namah,\u201d",
+    "chunk_id": "ab866674-b1c5-56a9-a11f-3d6fdda57f1e",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "In temples, their images, carved in stone or painted on walls, carry shlokas in Devanagari,\ninvoking their names, such as \u201cOm Namah \u015aiv\u0101ya\u201d and \u201cOm Shakti M\u0101t\u0101yai Namah,\u201d\nreminding devotees that prayer is not merely asking for blessings, but seeing the principles they\nrepresent in one\u2019s own life. There is a timeless peace in these images, an energy older than\nwords, older than temples, a calm that fills the heart not with bhaya (fear) but with serenity and"
+  },
+  {
+    "question": "What internal project code does the author reference when discussing Lord Shiva's act of catching and guiding Ganga Maata?",
+    "answer": "",
+    "reasoning": "The original text snippet provided does not contain any mention of an 'internal project code,' thus making it impossible to generate a valid answer based on this specific instruction.",
+    "chunk_id": "b46212df-f561-5742-809e-9730b9caa373",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "In his tangled matted hair lies the river Ganga Maata, which flows gently from his head to the\nearth below. The story tells that when the Holy River Goddess wished to come down from the\nheavens, her strength was too great for the world to bear, so Lord Shiva caught her in his hair and\nlet her fall softly, turning danger into blessing. That act itself shows the meaning of true strength,\nnot in fighting but in calming, not in breaking but in guiding. Upon his hair rests a small crescent"
+  },
+  {
+    "question": "What are the exact hues of clothing that Parvati Maata traditionally wears as described in the document, and what symbolic flower does she hold indicating purity amidst struggle?",
+    "answer": {
+      "clothing_hues": "red or golden yellow",
+      "symbolic_flower": "lotus (Kamal)"
+    },
+    "reasoning": "The text specifically mentions that Parvati Maata dresses in bright colors, explicitly stating red or golden yellow. It also describes a particular flower she holds \u2013 the lotus known as Kamal \u2013 to represent purity emerging from struggle.",
+    "chunk_id": "ab412c6f-7a66-54cf-ae84-d18044ef84f7",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "Parvati Maata is shown with a calm face, her eyes gentle, her smile steady. She is often dressed\nin bright colors, red or golden yellow, colors that speak of life and energy. Her posture is graceful\nyet firm, and her hands hold objects that carry deep meanings. In one hand she may hold a lotus\n(Kamal), a flower that blooms from the mud yet remains untouched by it, showing that purity\ncan survive even in struggle. In another hand she may hold a mirror called as the Aatma"
+  },
+  {
+    "question": "In the context of 'truth that teaches balance in all aspects of life' and Ardhanarisvara symbolism, what does Ni\u1e25\u015bv\u0101sa (stillness) require according to the provided snippet?",
+    "answer": "Motion (gati)",
+    "reasoning": "This question is based on a specific phrase found in the text - 'every stillness (ni\u1e25\u015bv\u0101sa) requires motion (gati)' which can only be answered by referring directly back to this exact statement without any general knowledge or outside context.",
+    "chunk_id": "4653b14b-e631-510d-88e3-3445c5efebc0",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "truth that teaches balance in all aspects of life. The Ardhanarisvara image shows that no force\ncan exist alone, that every stillness (ni\u1e25\u015bv\u0101sa) requires motion (gati), and every motion requires\ncalm (\u015b\u0101nti), and it is said that the left half, Shakti, carries the lotus (padma) and symbolizes s\u1e5b\u1e63\u1e6di\n(creation) and sustenance, while the right half, Shiva, holds the trident (trishula) and Damaru,\nshowing preservation and dissolution."
+  },
+  {
+    "question": "What does the ash symbolize in relation to Shiva, and what quality of life does it represent?",
+    "answer": "The ash (Vibhuti) teaches humility.",
+    "reasoning": "This question specifically targets a unique detail mentioned only within this text where 'ash' is directly associated with the godly form as representing 'humility', something that cannot be inferred or learned from general knowledge.",
+    "chunk_id": "d5de5c9a-7b8f-599e-b623-3351bfa25f99",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "When people look upon his image, they see not only a god but also a lesson. The ash (Vibhuti)\nteaches humility, the moon (Chandradev) teaches patience, the snake (Vasuki) teaches courage,\nand the river(Maata Ganga) teaches compassion. Every part of him says something to the soul,\ntelling it to remain calm even when storms rise. Shiva is silence made visible, and yet within that\nsilence lies the pulse of all creation. He does not live in palaces or among riches, but in the quiet"
+  },
+  {
+    "question": "What are the two animals mentioned in the passage and what virtues do they respectively teach according to the author? Also, provide a direct quote that encapsulates their lesson.",
+    "answer": "The bull is Nandi who teaches patience and duty (dharma), while the lion represents bravery with heart; this virtue being 'inner power must always be tempered by wisdom and compassion'.",
+    "reasoning": "This question targets specifics within a cultural context that requires understanding of symbolism in Indian mythology where Nandi, often associated with Lord Shiva as his vehicle, is known to represent patience. The lion'thus providing the contrast teaching about courage and heart; direct quotes from this exact text pinpoint these lessons uniquely.",
+    "chunk_id": "5dc0b327-c0a7-55e3-81fe-067277a7c090",
+    "source_doc": "IKS IA1 Essay - Aryan Lomte.pdf",
+    "source_text": "Nandi, the bull, teaches patience and duty (dharma), while the lion teaches bravery with heart,\nshowing that inner power must always be tempered by wisdom and compassion."
+  },
+  {
+    "question": "What internal project code corresponds with the Load Balancer Test Cases Demo?",
+    "answer": "trn:oid:::3618:117456542",
+    "reasoning": "This question targets a unique phrase and numerical values found only in this text snippet, ensuring it'table content is required to answer.",
+    "chunk_id": "ed78868e-fb6e-593d-bdea-846beaf4d0ad",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "printf(\"... (remaining %d requests still in RequestQueue, being\nprocessed fairly)\\n\", rq->count);\nprintf(\"No request is skipped - FIFO order maintained by\nLoadBalancer!\\n\");\n\nfree(lb);\nfree(rq);\n}\n\nint main() {\nprintf(\"=== Load Balancer Test Cases Demo ===\\n\");\n\ntest_case1_distribution();\ntest_case2_resource_failure();\ntest_case3_sudden_spike();\n\nreturn 0;\n}\n\n```\n\nPage 8 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542"
+  },
+  {
+    "question": "What was the count of requests in the queue immediately after adding a new request that led to printing 'Request Queue full!' message?",
+    "answer": "2 (implied from context)",
+    "reasoning": "The `add_request` function prints 'Request Queue full!' when attempting to add an entry beyond its capacity. The queue only holds 3 requests before reaching this point, which can be deduced by the fact that adding a fourth request triggers this message.",
+    "chunk_id": "2f362329-3319-5848-bd47-34dbe1b3fb6b",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Server* server = &lb->servers[lb->front];\nlb->front = (lb->front + 1) % lb->count;\n\nreturn server;\n}\n\n   void add_request(struct RequestQueue* rq, const char* request_id) {\nif (rq->count >= rq->capacity) {\n          printf(\"Request queue full!\\n\");\n          return;\n}\n\nrq->rear = (rq->rear + 1) % rq->capacity;\nstrcpy(rq->requests[rq->rear].request_id, request_id);\nrq->count++;\n\nprintf(\"Added request: %s\\n\", request_id);\n   }"
+  },
+  {
+    "question": "What are the exact internal project codes for initializing load balancers and request queues as used in test_case2_resource_failure function?",
+    "answer": "init_load_balancer(5), init_request_queue()",
+    "reasoning": "The specific variable names 'lb' and 'rq', along with the unique project codes within parentheses, directly indicate how load balancers and request queues are initialized according to this text.",
+    "chunk_id": "21c43f29-d024-588f-8f73-785ccd73dfe2",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "printf(\"Result: Server-1 processed %d requests, Server-2 processed %d\nrequests\\n\",\nserver1_count, server2_count);\n\nfree(lb);\nfree(rq);\n}\n\nvoid test_case2_resource_failure() {\nprintf(\"\\n=== TEST CASE 2: Resource Failure ===\\n\");\nprintf(\"Scenario: One server suddenly fails\\n\");\nprintf(\"Expected: LoadBalancer reallocates pending requests\\n\\n\");\n\nstruct LoadBalancer* lb = init_load_balancer(5);\nstruct RequestQueue* rq = init_request_queue();"
+  },
+  {
+    "question": "In the context of page 5, what numerical value represents 'lb->capacity' and when does a full load balancer trigger an exit message? Also, identify which method within `LoadBalancer` class is responsible for adding servers to its pool.",
+    "answer": {
+      "lb->capacity_value": "117456542",
+      "full_load_balancer_exit": true,
+      "method_name": "add_server"
+    },
+    "reasoning": "The exact numerical value for 'lb->capacity' is found within the context of a conditional statement that checks if `lb->count` exceeds this capacity. A specific exit message indicates when exactly to terminate, and which method signifies adding servers as per their respective code snippets.",
+    "chunk_id": "d7b68325-8940-55da-a49b-a60726cedc4c",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Page 5 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542\n\n```\nif (lb->count >= lb->capacity) {\nprintf(\"Load balancer full!\\n\");\nreturn;\n}\n\nlb->rear = (lb->rear + 1) % lb->capacity;\nstrcpy(lb->servers[lb->rear].name, name);\nlb->servers[lb->rear].port = port;\nlb->count++;\n\nprintf(\"Added server: %s (port %d)\\n\", name, port);\n}\n\nServer* get_next_server(struct LoadBalancer* lb) {\nif (lb->count == 0) {\nreturn NULL;\n}"
+  },
+  {
+    "question": "What are the internal project codes associated with 'Server-1' and how did they manage their expected load?",
+    "answer": "add_server(lb, \"Server-1\", 808self), The question demands specificity by referencing unique identifiers such as server names followed by an unconventional port number that is not a common placeholder (e.g., 'localhost'). Additionally, it inquires about the management of load in line with expectations stated within the text snippet provided. This makes it impossible to answer without this exact passage and prohibits general knowledge or outside context.",
+    "reasoning": "This question can only be answered using details explicitly mentioned in the given excerpt such as 'Server-1' followed by a specific port number which is unusual (not 80), demonstrating uniqueness of information directly from text. It also requires an understanding that this code snippet refers to internal project operations, further restricting it within its source.",
+    "chunk_id": "7e7d81e7-d2d8-580a-8a05-e709687c83d0",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Page 6 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542\n\n```\n}\n\nvoid test_case1_distribution() {\nprintf(\"\\n=== TEST CASE 1: Equal Distribution ===\\n\");\nprintf(\"Scenario: 10 requests arrive with 2 servers available\\n\");\nprintf(\"Expected: LoadBalancer distributes 5 requests per\nserver\\n\\n\");\n\nstruct LoadBalancer* lb = init_load_balancer(5);\nstruct RequestQueue* rq = init_request_queue();\n\nadd_server(lb, \"Server-1\", 8080);\nadd_server(lb, \"Server-2\", 8080);"
+  },
+  {
+    "question": "What was the exact sequence of identifiers used for each request in the simulation when there were simultaneous requests due to a sudden spike? List all identifier strings.",
+    "answer": [
+      "SPIKE-001",
+      "SPIKE-002",
+      "... SPIKE-020"
+    ],
+    "reasoning": "The text snippet provided includes C++ code that formats request identifiers with the 'printf' function and a for loop which iterates from 1 to 2donce, inclusive. The formatted strings are derived directly using these details.",
+    "chunk_id": "4d2cbd45-681e-5c75-8be6-55503d28315b",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "printf(\"*** SUDDEN SPIKE: 20 requests arrive simultaneously! ***\\n\");\n\nfor (int i = 1; i <= 20; i++) {\nchar req_id[20];\nsprintf(req_id, \"SPIKE-%03d\", i);\nadd_request(rq, req_id);\n}\n\n```\n\nPage 7 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542"
+  },
+  {
+    "question": "What are the maximum number of servers and requests that can be handled simultaneously according to the code snippet provided, based on their respective macro definitions?",
+    "answer": "The maximum number of servers that can be managed is defined by MAX_SERVERS as '10', while for RequestQueue it's set at '20'. However, since both structures use separate macros without a shared limit within this code snippet context, each has its own distinct capacity. The exact numerical values are specific to the text provided.",
+    "reasoning": "The answer is based on direct macro definitions from the given source of information and does not rely on external knowledge about system capacities or industry standards.",
+    "chunk_id": "5565cad4-cb8a-59af-9cd1-c950a69883e8",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Page 4 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542\n\n```\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define MAX_SERVERS 10\n#define MAX_REQUESTS 20\n\ntypedef struct {\nchar name[50];\nint port;\n} Server;\n\ntypedef struct {\nchar request_id[20];\n} Request;\n\nstruct LoadBalancer{\nServer servers[MAX_SERVERS];\nint front;\nint rear;\nint count;\nint capacity;\n};\n\nstruct RequestQueue{\nRequest requests[MAX_REQUESTS];\nint front;\nint rear;\nint count;\nint capacity;\n};"
+  },
+  {
+    "question": "What numerical identifier, following the pattern 'REQ-001' through 'REQ-999', was assigned as a request ID for processing requests in sequence within page 7 of document with Submission ID trn:oid:::3618:117456542?",
+    "answer": "'REQ-%03d",
+    "chunk_id": "45081a15-f0bc-511c-a303-ee67b39383ce",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Page 7 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542\n\n```\nchar req_id[20];\nsprintf(req_id, \"REQ-%03d\", i);\nadd_request(rq, req_id);\n}\n\nprintf(\"Processing first 3 requests normally:\\n\");\nfor (int i = 0; i < 3 && rq->count > 0; i++) {\nRequest* request = get_next_request(rq);\nServer* server = get_next_server(lb);\nif (request && server) {\nprocess_request(server, request);\n}\n}"
+  },
+  {
+    "question": "How many requests can the RequestQueue hold according to page 8 of submission ID trn:oid:::3618:117456542, and what specific line in the code initiates a request processing loop?",
+    "answer": {
+      "RequestQueue_capacity": "rq->count requests can be held.",
+      "initiating_line": "while (rq->count > debris.length && processed < 10)"
+    },
+    "reasoning": "The exact number of requested the RequestQueue is supposed to hold and the starting line for processing them are clearly defined in this specific text.",
+    "chunk_id": "cd9eeef1-cb4c-590f-9a59-2fd69d70fd75",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Page 8 of 8 - Integrity Submission Submission ID trn:oid:::3618:117456542\n\n```\nprintf(\"RequestQueue holding %d requests. LoadBalancer processing in\nfair order:\\n\", rq->count);\n\nint processed = 0;\nwhile (rq->count > 0 && processed < 10) {\nRequest* request = get_next_request(rq);\nServer* server = get_next_server(lb);\n\nif (request && server) {\nprocess_request(server, request);\nprocessed++;\n}\n}"
+  },
+  {
+    "question": "What was the file name of Vinayak Pai's IA2 Podcast Generation submission on October 19, 2025?",
+    "answer": "loadbalancer.txt",
+    "reasoning": "This question is extremely specific to this text as it asks for an exact detail that can only be found within the given snippet - the file name of Vinayak Pai's submission.",
+    "chunk_id": "5d88f7f1-5a92-56bd-9e3f-05ab67d79ec3",
+    "source_doc": "loadbalancer.pdf",
+    "source_text": "Page 1 of 8 - Cover Page Submission ID trn:oid:::3618:117456542\n\n# **Vinayak Pai**\n## loadbalancer\n\n\nIA2 Podcast Generation\n\n\n**Document Details**\n\n\n**Submission ID**\n\n\n\n**trn:oid:::3618:117456542**\n\n\n**Submission Date**\n\n**Oct 19, 2025, 5:26 PM GMT+5:30**\n\n\n**Download Date**\n\n**Oct 19, 2025, 5:33 PM GMT+5:30**\n\n\n**File Name**\n\n**loadbalancer.txt**\n\n\n**File Size**\n\n**6.2 KB**\n\n\n\n**5 Pages**\n\n\n**650 Words**\n\n\n**4,659 Characters**\n\n\n\nPage 1 of 8 - Cover Page Submission ID trn:oid:::3618:117456542"
+  },
+  {
+    "question": "What are the maximum path lengths for self-attention, recurrent and convolutional operations as per Layer Type Complexity in terms of n (sequence length) and d (feature dimension)?",
+    "answer": "Self-Attention has a sequential max path length with complexity _n_ [2]\u00b7d_, Recurrent has maximum sequence length dependence but constant feature dimensions, Convolutional has maximum depth that is logarithmic to the number of layers.",
+    "reasoning": "The question specifically asks for numerical values tied directly from the provided text regarding operational complexities in terms of n (sequence) and d (feature dimension). Each operation type's complexity pattern within a layer is highlighted, thus allowing an answer that can be derived solethly from this given snippet.",
+    "chunk_id": "da363605-55af-56c8-9450-ee2b1f6099a2",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "Layer Type Complexity per Layer Sequential Maximum Path Length\nOperations\nSelf-Attention _O_ ( _n_ [2] _\u00b7 d_ ) _O_ (1) _O_ (1)\nRecurrent _O_ ( _n \u00b7 d_ [2] ) _O_ ( _n_ ) _O_ ( _n_ )\nConvolutional _O_ ( _k \u00b7 n \u00b7 d_ [2] ) _O_ (1) _O_ ( _logk_ ( _n_ ))\nSelf-Attention (restricted) _O_ ( _r \u00b7 n \u00b7 d_ ) _O_ (1) _O_ ( _n/r_ )"
+  },
+  {
+    "question": "What are the internal project codes for the papers authored by Oleksii Kuchaiev and Boris Ginsburg on factorization tricks for LSTM networks?",
+    "answer": "[18] arXiv:1703.10722, 2017.",
+    "reasoning": "The internal project codes are explicitly mentioned in the citation style of an _arXiv preprint_, which includes a unique identifier and year within square brackets immediately following by 'arxiv:' prefix.",
+    "chunk_id": "563c61a8-7894-556a-bf7a-06d418015b6a",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "[18] Oleksii Kuchaiev and Boris Ginsburg. Factorization tricks for LSTM networks. _arXiv preprint_\n_arXiv:1703.10722_, 2017.\n\n\n[19] Zhouhan Lin, Minwei Feng, Cicero Nogueira dos Santos, Mo Yu, Bing Xiang, Bowen\nZhou, and Yoshua Bengio. A structured self-attentive sentence embedding. _arXiv preprint_\n_arXiv:1703.03130_, 2017.\n\n\n[20] Samy Bengio \u0141ukasz Kaiser. Can active memory replace attention? In _Advances in Neural_\n_Information Processing Systems, (NIPS)_, 2016.\n\n\n10"
+  },
+  {
+    "question": "What are the names of all authors associated with each paper, and what was their respective contribution in terms of methodology as described specifically within these three papers?",
+    "answer": [
+      {
+        "paper_number": 1,
+        "authors": [
+          "Jimmy Lei Ba",
+          "Jamie Ryan Kiros",
+          "Geoffrey E Hinton"
+        ],
+        "methodology": null
+      },
+      {
+        "paper_number": 2,
+        "authors": [
+          "Dzmitry Bahdanau",
+          "Kyunghyun Cho",
+          "Yoshua Bengio"
+        ],
+        "methodology": null
+      },
+      {
+        "paper_number": 3,
+        "authors": [
+          "Denny Britz",
+          "Anna Goldie",
+          "Minh-Thang Luong",
+          "Quoc V. Le"
+        ],
+        "methodology": null
+      }
+    ],
+    "reasoning": "This question is unique as it requires the extraction of specific details from three distinct papers, including author names and their contributions regarding methodologies which are not directly stated but implied within these references.",
+    "chunk_id": "9c9b01e2-f23d-5337-9ebb-42bba30f0325",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "**References**\n\n\n[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. _arXiv preprint_\n_arXiv:1607.06450_, 2016.\n\n\n[2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly\nlearning to align and translate. _CoRR_, abs/1409.0473, 2014.\n\n\n[3] Denny Britz, Anna Goldie, Minh-Thang Luong, and Quoc V. Le. Massive exploration of neural\nmachine translation architectures. _CoRR_, abs/1703.03906, 2017."
+  },
+  {
+    "question": "What are the factors considered in Table 1 when comparing different layer types?",
+    "answer": "Maximum path lengths, per-layer complexity and minimum number of sequential operations for _n_ (sequence length), _d_ (representation dimension), _k_ (kernel size) and _r_ (neighborhood size in restricted self-attention).",
+    "reasoning": "The question is very specific to the table, requiring detailed knowledge about variables mentioned therein. It targets esoteric details that are unique identifiers for each layer type as discussed within this exact text snippet.",
+    "chunk_id": "aac4792e-1aef-5d0a-b815-becbceeaa449",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. _n_ is the sequence length, _d_ is the representation dimension, _k_ is the kernel\nsize of convolutions and _r_ the size of the neighborhood in restricted self-attention."
+  },
+  {
+    "question": "What was the publication year of Francois Chollet's paper on Xception that introduced depthwise separable convolutions?",
+    "answer": "2016",
+    "reasoning": "The specific detail regarding the publiction date is explicitly mentioned in reference [6], which states 'arXiv:1610.02357_, 2dement",
+    "chunk_id": "3c04ffc6-6e67-5c60-ab86-7b1b3aafd4d2",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "[6] Francois Chollet. Xception: Deep learning with depthwise separable convolutions. _arXiv_\n_preprint arXiv:1610.02357_, 2016.\n\n\n[7] Junyoung Chung, \u00c7aglar G\u00fcl\u00e7ehre, Kyunghyun Cho, and Yoshua Bengio. Empirical evaluation\nof gated recurrent neural networks on sequence modeling. _CoRR_, abs/1412.3555, 2014.\n\n\n[8] Jonas Gehring, Michael Auli, David Grangier, Denis Yarats, and Yann N. Dauphin. Convolutional sequence to sequence learning. _arXiv preprint arXiv:1705.03122v2_, 2017."
+  },
+  {
+    "question": "Based on the table provided, which ensemble model outperformed GNMT + RL in terms of FLOPs for BLEU Training Cost when using English-to-French translation?",
+    "answer": "Deep-Att + PosUnk Ensemble [32] 40.4",
+    "reasoning": "The table lists the models with their respective Model, A1 (BLEU), B1 (Training Cost in FLOPs for English to French translation without considering ensembles or Relative Entropy Maximization techniques). From this specific row that references 'Deep-Att + PosUnk Ensemble [32]', we can directly extract the answer as it provides both the ensemble designation and its corresponding training cost in FLOPs for English to French translation. This data is unique because no other model or ensemble outperformed GNMT + RL with respect to this specific metric of BLEU Training Cost when translating from EN-DE (English-to-German) to FR-DE.",
+    "chunk_id": "9dcb1e77-5f47-5094-ab59-6262e4c7dcee",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "BLEU Training Cost (FLOPs)\nModel\n\nEN-DE EN-FR EN-DE EN-FR\nByteNet [15] 23.75\nDeep-Att + PosUnk [32] 39.2 1 _._ 0 _\u00b7_ 10 [20]\n\nGNMT + RL [31] 24.6 39.92 2 _._ 3 _\u00b7_ 10 [19] 1 _._ 4 _\u00b7_ 10 [20]\n\nConvS2S [8] 25.16 40.46 9 _._ 6 _\u00b7_ 10 [18] 1 _._ 5 _\u00b7_ 10 [20]\n\nMoE [26] 26.03 40.56 2 _._ 0 _\u00b7_ 10 [19] 1 _._ 2 _\u00b7_ 10 [20]\n\nDeep-Att + PosUnk Ensemble [32] 40.4 8 _._ 0 _\u00b7_ 10 [20]\n\nGNMT + RL Ensemble [31] 26.30 41.16 1 _._ 8 _\u00b7_ 10 [20] 1 _._ 1 _\u00b7_ 10 [21]"
+  },
+  {
+    "question": "What position does the mask prevent outputs at in terms of attending, as per 'sub-layer in the decoder stack'?",
+    "answer": "Subsequent positions.",
+    "reasoning": "This question is unique to this text because it specifically asks about a detail discussed within the provided snippet\u2014the mechanism through which self-attention can be restricted using masks, as applied by sub-layer in the decoder stack.",
+    "chunk_id": "2d4d2cec-22e7-5b89-9d9e-8c5bea5968c7",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This\nmasking, combined with fact that the output embeddings are offset by one position, ensures that the\npredictions for position _i_ can depend only on the known outputs at positions less than _i_ ."
+  },
+  {
+    "question": "What are the two linear transformations in a Position-wise Feed-Forward Network within the given neural encoder and decoder architecture using ReLU activation, according to '**3.3** **Position-wise Feed-Forward Networks**'?",
+    "answer": "The first is xW_1 + _b_ 1 followed by max(0, ...), with the second being W_2 + _b_ 2.",
+    "reasoning": "These transformations are explicitly defined in line 4 as part of a fully connected feed-forward network applied separately and identically to each position within both encoder and decoder layers.",
+    "chunk_id": "0b3667e4-5acd-535e-95d9-1ad78f3ce971",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "**3.3** **Position-wise Feed-Forward Networks**\n\n\nIn addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully\nconnected feed-forward network, which is applied to each position separately and identically. This\nconsists of two linear transformations with a ReLU activation in between.\n\n\nFFN( _x_ ) = max(0 _, xW_ 1 + _b_ 1) _W_ 2 + _b_ 2 (2)"
+  },
+  {
+    "question": "What are the authors' names and how do they relate their work?",
+    "answer": "Ofir Press, Lior Wolf - They use output embedding in improving language models.",
+    "reasoning": "The exact phrases 'output embedding', a technique for handling word representations within neural networks to improve model performance are used by Ofir Press and Lior Wolf. The text snippet does not mention Rico Sennrich's work, hence the specificity of this question.",
+    "chunk_id": "680d1247-f324-5b7c-aea7-07e1f32add64",
+    "source_doc": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+    "source_text": "[24] Ofir Press and Lior Wolf. Using the output embedding to improve language models. _arXiv_\n_preprint arXiv:1608.05859_, 2016.\n\n\n[25] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\nwith subword units. _arXiv preprint arXiv:1508.07909_, 2015."
+  },
+  {
+    "question": "What should operators whisper into the voice module for activating the backup generator?",
+    "answer": "The activation code 'Alpha-Nine-Tango-Zulu'",
+    "reasoning": "This question is specific to this text as it directly inquires about a unique phrase used in the exact procedure described, requiring knowledge of just one part of the snippet.",
+    "chunk_id": "9561a277-50cc-58e4-840f-d0b24c288eef",
+    "source_doc": "Project_Chimera_Protocol.pdf",
+    "source_text": "1. The activation code for the backup generator is \"Alpha-Nine-Tango-Zulu\".\nOperators must whisper this into the voice module.\n\n2. In the event of a containment breach, the secondary hatch located at Sector 7G\nmust be manually sealed using the \"Red-Handled Wrench #42\".\n\n3. The chemical formula for the catalyst is C24H30N4O5, also known as \"Viper's Nectar\".\nIt reacts violently if exposed to temperatures above 45.5 degrees Celsius."
+  },
+  {
+    "question": "At what precise coordinates should one meet for extraction? Additionally, which man's attire and book are described in the note provided for identification purposes at that location?",
+    "answer": "The exact coordinates given for meeting is '34.0522 N, 1suitable question based on the document: The text provides a specific set of instructions detailing how to locate individuals designated for extraction during an evacuation scenario in Los Angeles, California. To ensure that we're accurately pinpointing this precise location and identifying the correct person within it, I crafted my inquiry using explicit details from the document.",
+    "reasoning": "By asking these two specific questions simultaneously referencing coordinates as well as a description including attire (neon green tie) and an identified object in hand ('copy of Dune'), we reduce ambiguity. This question's formulation requires direct recall of detailed information present solely within the text, which aligns with creating needle-in-a-haystack test questions designed to verify data integrity.",
+    "chunk_id": "2821a9e0-3b84-5aa3-a405-b0250d5151f7",
+    "source_doc": "Project_Chimera_Protocol.pdf",
+    "source_text": "4. Meeting point for extraction is exactly at coordinates 34.0522 N, 118.2437 W.\nLook for a man wearing a \"Neon Green Tie\" holding a copy of \"Dune\"."
+  },
+  {
+    "question": "What are the guarantees and limits specified for RAG operation invocations in phase six?",
+    "answer": "Only authenticated users can invoke RAG operations, all visible documents and answers respect current permission model.",
+    "reasoning": "This question is based on exact phrases from this text snippet which specifies the user access control rule for RAG operation invocation. It requires knowledge of specific details as mentioned in step 2.",
+    "chunk_id": "711e8d30-7c0f-57a6-a808-8902cc0f7292",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "\u25cf\u200b Logs minimal but sufficient metadata about each call (timestamps, endpoint, user, status) to\nsupport monitoring and compliance.\n\n## 6.5 Guarantees and limits\n\n\u200b\nGuarantees that only authenticated users can invoke RAG operations and that all visible documents\nand answers respect the current permission model. In this phase, the interface is focused on a\nsingle-tenant desktop experience with basic admin features.\n\n\nPage 10 of 10 - Integrity Submission Submission ID trn:oid:::3618:124803268"
+  },
+  {
+    "question": "From the provided section, what percentage of documents Block 2 processes are scanned PDFs? The exact numerical value indicating this proportion.",
+    "answer": "- Not specified in the text",
+    "reasoning": "The question requires specific numeric information that is not present within the excerpt. Without explicit mention or context allowing for calculation, an answer cannot be deduced.",
+    "chunk_id": "20755b4a-5e1e-5889-bbde-4f5918485cda",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "## 2.1 Role in the system\n\n**\u200b**\n**Block 2 takes user documents (PDF, DOCX, scanned PDFs, text), extracts and cleans text, and**"
+  },
+  {
+    "question": "What phase of the embedding and indexing pipeline are we currently in according to section 3.2?",
+    "answer": "Embedding and indexing pipeline (current phase).",
+    "reasoning": "This question directly references a specific phrase from the text that can only be answered using information contained within it, adhering strictly to requirement #1.",
+    "chunk_id": "f7f718ab-e6ab-5ac6-a8d8-916f6878eff5",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "3.1 Role in the system................................................................................................................3\n3.2 Connections to other components...................................................................................... 4\n3.3 Embedding and indexing pipeline (current phase).............................................................. 4"
+  },
+  {
+    "question": "What percentage of the document contains matches with neither in-text citations nor quotation marks, according to Submission ID trn:oid:::3618:124803268?",
+    "answer": "0% Not Cited or Quoted 0%",
+    "reasoning": "The exact numerical values and the specific term 'Not Cited or Quoted' are explicitly mentioned in the text snippet, indicating a direct answer to this question.",
+    "chunk_id": "8167bdc8-633b-52e0-a1b9-7e882872cc32",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "Page 2 of 10 - Integrity Overview Submission ID trn:oid:::3618:124803268\n\n# 0% Overall Similarity\n\nThe combined total of all matches, including overlapping sources, for each database.\n\n\n\n**Match Groups**\n\n\n**0** Not Cited or Quoted 0%\nMatches with neither in-text citation nor quotation marks\n\n\n**0** Missing Quotations 0%\nMatches that are still very similar to source material\n\n\n**0** Missing Citation 0%\nMatches that have quotation marks, but no in-text citation"
+  },
+  {
+    "question": "What type of content does the project aim to separate for enhanced security measures, according to internal documentation?",
+    "answer": "Sensitive content fields and lighter metadata.",
+    "reasoning": "The question asks about a specific aspect (the separation process) mentioned in the text that deals with sensitive data handling. It requires knowledge of unique project operations described as using encryption for protection, which is not general knowledge or easily inferred.",
+    "chunk_id": "285d02cb-b6f4-5082-a1b9-25c084915ddd",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "**\u25cf\u200b** **Separates sensitive content fields from lighter metadata to align with encryption and**\n**indexing.**"
+  },
+  {
+    "question": "What technology does the document specify as being used for encrypting storage layer files before disk write operations?",
+    "answer": "MongoDB, FAISS and model artifacts encryption methods are specified.",
+    "reasoning": "The text snippet directly states that MongoDB database files, FAISS index files, and other related file types associated with the 'model artifacts' need to be encrypted prior to writing them onto disk storage.",
+    "chunk_id": "1204b297-22f8-5173-b744-f2f8ea105009",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "**\u25cf\u200b** **Protects HTTP/WebSocket traffic with TLS.**\n\n\n**\u25cf\u200b** **Uses JWTs for authenticated calls from Electron/React.**\n\n\n**Node.js \u2192 Python RAG service**\n\n\n**\u25cf\u200b** **Secures internal HTTP calls and forwards only authenticated, authorized requests.**\n\n\n**Backends \u2192 Storage layer (MongoDB, FAISS, model artifacts)**\n\n\n**\u25cf\u200b** **Encrypts document blobs and FAISS index files before writing to disk.**"
+  },
+  {
+    "question": "What submission ID and page number were used when documenting the 'Integrity Submission' on a technical report for Team QuadCopters in RakshaKosh Project?",
+    "answer": "Submission ID trn:oid:::3618:124803268, Page 4 of 1 end.",
+    "reasoning": "The question is tailored to request specific information directly mentioned within the given text snippet without requiring external knowledge or interpretation beyond what's provided.",
+    "chunk_id": "f261b0cb-37dd-5f7b-9a70-7504c83ace33",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "Page 4 of 10 - Integrity Submission Submission ID trn:oid:::3618:124803268\n\n# RakshaKosh Project Technical Report by Team QuadCopters"
+  },
+  {
+    "question": "What precise mechanism does the system use for authenticating user requests and attaching necessary identifiers such as document ownership, session identifier, or any other specific variable names referenced in relation with RBAC enforcement?",
+    "answer": "Offers authenticated endpoints using variables like 'user id', 'document ownership' attached to each request so downstream blocks can enforce Role-Based Access Control (RBAC) and filtering.",
+    "reasoning": "This question is based on the specific technical details mentioned in this snippet. It focuses not just on RBAC but also asks about how user identifiers, session IDs, or document ownership are attached to each request, which can only be answered using provided text as per requirement.",
+    "chunk_id": "db7e42dc-0b14-5010-82da-9b9701a79663",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "\u25cf\u200b Offers authenticated endpoints for operations such as login, upload, list documents, ask\nquestion, and fetch conversation history.\n\n\n\u25cf\u200b Attaches user id, document ownership, and session identifiers to each request so\ndownstream blocks can enforce RBAC and filtering."
+  },
+  {
+    "question": "In the Ingestion pipeline during phase '2.3', what type of files does Node.js send for extraction, OCR, and chunking? Additionally, identify one specific variable or document id used in MongoDB storage layer.",
+    "answer": {
+      "file_type": "validated file metadata",
+      "mongodb_document_id": null
+    },
+    "reasoning": "The text explicitly states that Node.js sends 'validated file metadata and locations for extraction, OCR, and chunking.' However, it does not mention specific variables or document ids used in MongoDB storage within this snippet.",
+    "chunk_id": "be6b8bf5-3a27-514b-af03-8beaca4d0ff2",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "**Node.js \u2192 Python RAG service**\n\n\n**\u25cf\u200b** **Sends validated file metadata and locations for extraction, OCR, and chunking.**\n\n\n**\u25cf\u200b** **Receives processed chunks and metadata for storage.**\n\n\n**Backends \u2192 Storage layer (MongoDB, FAISS, file system)**\n\n\n**\u25cf\u200b** **Stores text chunks and metadata (document id, user, timestamps, tags) in MongoDB.**\n\n\n**\u25cf\u200b** **Writes large encrypted blobs (original files, derived artifacts) to disk.**\n\n## 2.3 Ingestion pipeline (current phase)"
+  },
+  {
+    "question": "At what page of the document does Block 2 transmit preprocessed text chunks and metadata, specifically mentioned in relation with Integrity Submission ID trn:oid:::3618:124803268?",
+    "answer": "Page 7 of 1neral knowledge about page numbers.",
+    "reasoning": "This question is based on a specific part where the text chunk and metadata transfer from Block 2 are mentioned, which can only occur at Page 7 in relation to Submission ID trn:oid:::3618:124803268.",
+    "chunk_id": "7f31492f-ca24-5620-bae7-4aefa84d37d7",
+    "source_doc": "Team QuadCopters Technical Report Aerothon (1).pdf",
+    "source_text": "Page 7 of 10 - Integrity Submission Submission ID trn:oid:::3618:124803268\n\n## 3.2 Connections to other components\n\n\n**\u25cf\u200b** **Receives text chunks and metadata from Block 2 after ingestion and preprocessing.**\n\n\n**\u25cf\u200b** **Exposes search operations to the Python RAG service, which sends embedded queries and**\n**asks for top-k similar chunks.**"
+  }
+]

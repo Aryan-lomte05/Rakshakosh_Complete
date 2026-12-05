@@ -2,7 +2,9 @@ import json
 import difflib
 import time
 from typing import Generator, List, Dict, Any
+from typing import Generator, List, Dict, Any
 from backend.utils.logger import RakshaLogger
+from backend.utils.config_loader import CONFIG
 
 from backend.ai_model.agent.intent_classifier import IntentClassifier
 from backend.ai_model.agent.agent_types import AgentIntent
@@ -10,8 +12,10 @@ from backend.ai_model.agent.refusal_guard import RefusalGuard
 from backend.ai_model.rag.retriever_bridge import RetrieverBridge
 from backend.ai_model.rag.context_builder import ContextBuilder
 from backend.ai_model.rag.rag_prompt import build_rag_prompt
+from backend.ai_model.rag.generator import DocumentGroundedGenerator
+from backend.ai_model.rag.metric_store import MetricStore  # Priority 1: Hard Routing
 from backend.ai_model.llm.ollama_client import OllamaClient
-from backend.ai_model.rag.llm_reranker import LLMReranker
+# from backend.ai_model.rag.llm_reranker import LLMReranker # REMOVED: Using CrossEncoder only
 from langchain_ollama import OllamaLLM
 from backend.ai_model.conversation.memory_manager import MemoryManager
 
@@ -77,15 +81,13 @@ class AgentController:
     def __init__(self):
         RakshaLogger.info("Agent", "Initializing RakshaAgent Controller...")
         self.retriever = RetrieverBridge()
-        self.reranker = LLMReranker()
+        
         self.intent_classifier = IntentClassifier()
         self.context_builder = ContextBuilder()
-        # Model Configuration - VISIBLE LOG
-        MODEL_NAME = "phi3"  # Change to "llama3.1:8b" for higher quality/slower
-        self.llm = OllamaLLM(model=MODEL_NAME)
-        RakshaLogger.success("Agent", f"🤖 LLM LOADED: {MODEL_NAME}")  # Visible in terminal 
         self.refusal_guard = RefusalGuard()
         self.memory = MemoryManager()
+        self.metric_generator = DocumentGroundedGenerator() # Deterministic Logic Engine
+        self.metric_store = MetricStore()  # Priority 1: Hard Routing for Metrics
         
         # Advanced Modules (USP 1.1, 1.3)
         from backend.retrieval.semantic_cache import SemanticCache
@@ -93,6 +95,45 @@ class AgentController:
         
         self.cache = SemanticCache()
         self.decomposer = QueryDecomposer()
+        
+        # Initialize Model (Robust Fallback Sequence)
+        # We try to load the "Best" model first, then degrade gracefully.
+        candidate_models = [CONFIG["llm"]["default_model"]] + CONFIG["llm"]["fallback_models"]
+        
+        model_loaded = False
+        for model in candidate_models:
+            try:
+                self.set_model(model)
+                model_loaded = True
+                break
+            except Exception as e:
+                RakshaLogger.warning("Agent", f"⚠️ Failed to load '{model}': {e}")
+        
+        if not model_loaded:
+             RakshaLogger.critical("Agent", "🔥 SYSTEM FAILURE: No usable AI models found (checked Llama3.1/Phi3).")
+
+    def set_model(self, model_name: str):
+        """
+        Dynamically switch the underlying LLM model.
+        """
+        RakshaLogger.info("Agent", f"🔄 Switching Model to: {model_name}...")
+        
+        try:
+            # Initialize
+            self.llm = OllamaLLM(model=model_name)
+            # self.reranker = LLMReranker(model_name=model_name) # REMOVED: Standardized on MiniLM
+            self.current_model = model_name
+            
+            # Validation PING (Quick check)
+            self.llm.invoke("hi") 
+            
+            RakshaLogger.success("Agent", f"✅ Model Switched to: {model_name}")
+            return self.current_model
+            
+        except Exception as e:
+            RakshaLogger.error("Agent", f"❌ Failed to switch to {model_name}: {e}")
+            raise e
+
 
     def stream_query(self, session_id: str, user_query: str, user_id: str = "demo_user", mode: str = "raw") -> Generator[str, None, None]:
         """
@@ -117,7 +158,7 @@ class AgentController:
         
         # --- USP 1.3: SEMANTIC CACHE (Hyper-Fast Retrieval) ---
         # "God Mode": If we've seen this exact thought before, recall it instantly (O(1)).
-        cached_response = self.cache.lookup(user_query)
+        cached_response = None # self.cache.lookup(user_query)
         if cached_response and mode != "debug": # Skip cache if debugging
              RakshaLogger.success("Agent", "⚡ Semantic Cache HIT - Returning Instant Response")
              yield json.dumps({"type": "status", "content": "⚡ Recalling from long-term memory..."}) + "\n"
@@ -139,6 +180,14 @@ class AgentController:
         
         # Basic enhancement (e.g. synonym expansion could go here)
         # For now, we rely on Retrieval Bridge's internal enrichment.
+
+        # ============================================================
+        # PRIORITY 1: HARD ROUTING FOR METRICS (Compliance RAG)
+        # REMOVED: Causing false negatives for narrative metrics.
+        # We now rely on InteractiveRetriever's hybrid boosting.
+        # ============================================================
+        # if intent in [AgentIntent.METRIC_LOOKUP, AgentIntent.COMPARISON]:
+        #    ... (Logic removed to allow fallback to retrieval) ...
 
         # --- USP: Conversational Personality ---
         # If greeting or chitchat, bypass RAG and answer directly with persona
@@ -227,8 +276,8 @@ Do not make up facts about the documents, as you haven't looked at them for this
             )
             all_retrieved_chunks.extend(chunks)
 
-        # Deduplicate chunks based on doc_name + text hash
-        unique_chunks = {f"{c['doc_name']}_{c['page_start']}": c for c in all_retrieved_chunks}.values()
+        # Deduplicate chunks based on unique ID
+        unique_chunks = {c.get('id', hash(c.get('text', ''))): c for c in all_retrieved_chunks}.values()
         retrieved_chunks = list(unique_chunks)
         
         RakshaLogger.info("Agent", f"🔍 Total Retrieved {len(retrieved_chunks)} raw chunks from {len(sub_queries)} sub-queries")
@@ -241,24 +290,15 @@ Do not make up facts about the documents, as you haven't looked at them for this
              yield json.dumps({"type": "status", "content": f"🧠 Neural Reranking ({len(allowed_chunks)} chunks)..."}) + "\n"
         
         # NOTE: If mode="raw", 'score' might be from BM25/Vector, not LLM. Adjust threshold?
-        final_chunks = [c for c in allowed_chunks if c.get('score', 0.5) > 0.3]
+        # Lowered from 0.3 to 0.15 to avoid filtering out legal sections that may score lower in RRF
+        final_chunks = [c for c in allowed_chunks if c.get('score', 0.5) > 0.15]
         
-        # Rerank again if we have too many chunks from multi-hop
+        # Rerank again if we have too many chunks from multi-hop (Use MiniLM)
         if len(final_chunks) > 10 and mode != "raw":
-             final_chunks = self.reranker.rerank(user_query, final_chunks, top_k=5)
+             # Use the underlying retriever's reranker (MiniLM) for final consolidation
+             final_chunks = self.retriever.retriever.rerank(user_query, final_chunks, top_k=5)
         
         RakshaLogger.info("Agent", f"📉 After Rerank/Filter: {len(final_chunks)} chunks")
-
-        # Step 4b: Refusal Check (USP 2.8)
-        if self.refusal_guard.should_refuse(intent, final_chunks):
-            # ... refusal logic ...
-            yield json.dumps({"type": "token", "content": self.refusal_guard.refusal_message()}) + "\n"
-            return # (Simplified for brevity in replace block, ensure original logic is preserved if needed)
-            
-        # Refusal check actually yields refusal msg and returns. 
-            # Add normalized score for heatmap
-            chunk["relevance_score"] = round(chunk.get("score", 0), 2)
-            final_chunks.append(chunk)
 
         # Step 9: Context & Prompt (USP 2.2)
         yield json.dumps({"type": "status", "content": "📝 Synthesizing answer..."}) + "\n"
@@ -276,6 +316,16 @@ Do not make up facts about the documents, as you haven't looked at them for this
             RakshaLogger.info("Agent", f"🌟 Learning from {len(golden_examples)} past successful interactions")
             few_shot_context = "\n\n=== LEARNED PATTERNS (PAST SUCCESS) ===\n" + "\n".join(golden_examples)
         
+        # Auto-detect legal documents and force legal mode for better extraction
+        legal_doc_keywords = ["fellowship", "agreement", "contract", "policy", "terms"]
+        is_legal_doc = any(keyword in final_chunks[0].get("doc_name", "").lower() 
+                          for keyword in legal_doc_keywords) if final_chunks else False
+        
+        # Force legal mode for legal documents unless user explicitly chose a mode
+        if is_legal_doc and mode == "raw":
+            mode = "legal"
+            RakshaLogger.info("Agent", "📜 Legal document detected -> Switching to LEGAL extraction mode")
+        
         prompt = build_rag_prompt(
             query=user_query, # Keep original query for intent/nuance
             context=context_text + lang_instruction + few_shot_context, # Inject instruction + Learning
@@ -287,8 +337,42 @@ Do not make up facts about the documents, as you haven't looked at them for this
         
         RakshaLogger.info("Agent", f"📝 Context Length: {len(context_text)} chars")
         RakshaLogger.debug("Agent", f"Context Preview: {context_text[:200]}...")
+        
+        # USP: 5-Layer Deep Memory Semantic Injection
+        semantic_context = self.memory.get_semantic_context(session_id)
+        if semantic_context:
+            prompt = f"=== USER PROFILE & LONG-TERM MEMORY ===\n{semantic_context}\n=================================\n\n" + prompt
+            RakshaLogger.info("Agent", f"🧠 Injected Semantic Profile Memory.")
 
         # Step 10: Generation (Streaming) (USP 2.6)
+        
+        # 10a. Deterministic Metric Comparator Check (The "Math Fix")
+        if intent == AgentIntent.COMPARISON:
+             forced_response = self.metric_generator._handle_metric_comparison(user_query, final_chunks)
+             if forced_response:
+                  RakshaLogger.success("Agent", "🧠 Using Deterministic Metric Comparator (Bypassing LLM)")
+                  yield json.dumps({"type": "token", "content": forced_response.answer}) + "\n"
+                  yield json.dumps({"type": "stop"}) + "\n" # Ensure Stream ends
+                  return
+             else:
+                  # HARD GATE: If comparison intent detected but not handleable, do not hallucinate
+                  yield json.dumps({"type": "token", "content": "Not Found (No comparable metrics found in retrieved context)."}) + "\n"
+                  yield json.dumps({"type": "stop"}) + "\n"
+                  return
+        
+        # 10c. Deterministic Metric Lookup (The "Similarity Fix")
+        if intent == AgentIntent.METRIC_LOOKUP:
+             forced_response = self.metric_generator._handle_metric_lookup(user_query, final_chunks)
+             if forced_response:
+                  RakshaLogger.success("Agent", "🧠 Using Deterministic Metric Lookup (Bypassing LLM)")
+                  yield json.dumps({"type": "token", "content": forced_response.answer}) + "\n"
+                  yield json.dumps({"type": "stop"}) + "\n" # Ensure Stream ends
+                  return
+             else:
+                  # Fallback to LLM if deterministic lookup fails (e.g. Metric is in prose)
+                  RakshaLogger.info("Agent", "⚠️ Structured metric not found - Falling back to LLM synthesis")
+                  pass 
+
         # Step 10b: "Sub-2-second Response" -> We start yielding immediately.
         full_response_buffer = ""
         
@@ -301,27 +385,29 @@ Do not make up facts about the documents, as you haven't looked at them for this
                    yield json.dumps({"type": "token", "content": token}) + "\n"
                    
             # Step 11: Finalize & Cache (USP 1.3)
-            if full_response_buffer and mode != "debug":
-                 # Calculate confidence (Mock/Heuristic based on retrieval score)
-                 confidence_score = 0.9 if len(final_chunks) > 0 else 0.5
-                 
-                 # Cache High-Confidence Responses (USP 1.3)
-                 if confidence_score > 0.8:
-                     try:
-                         cache_payload = {
-                             "content": full_response_buffer,
-                             "metadata": {
-                                 "type": "metadata",
-                                 "confidence": confidence_score,
-                                 "citations": citations_metadata,
-                                 "sources": [c["doc_name"] for c in final_chunks],
-                                 "language": detected_lang
-                             }
-                         }
-                         self.cache.store(user_query, cache_payload)
-                         RakshaLogger.success("Agent", "💾 High-Confidence Response Cached")
-                     except Exception as cache_err:
-                        RakshaLogger.warning("Agent", f"Cache Store Failed: {cache_err}")
+            # CACHE DISABLED: Was poisoning results with wrong answers
+            # if full_response_buffer and mode != "debug":
+            #      # Calculate confidence (Mock/Heuristic based on retrieval score)
+            #      confidence_score = 0.9 if len(final_chunks) > 0 else 0.5
+            #      
+            #      # Cache High-Confidence Responses (USP 1.3)
+            #      if confidence_score > 0.8:
+            #          try:
+            #              cache_payload = {
+            #                  "content": full_response_buffer,
+            #                  "metadata": {
+            #                      "type": "metadata",
+            #                      "confidence": confidence_score,
+            #                      "citations": citations_metadata,
+            #                      "sources": [c["doc_name"] for c in final_chunks],
+            #                      "language": detected_lang
+            #                  }
+            #              }
+            #              self.cache.store(user_query, cache_payload)
+            #              RakshaLogger.success("Agent", "💾 High-Confidence Response Cached")
+            #          except Exception as cache_err:
+            #             RakshaLogger.warning("Agent", f"Cache Store Failed: {cache_err}")
+            pass  # Cache disabled until retrieval accuracy improves
 
             RakshaLogger.success("Agent", f"✅ Query Complete ({time.time() - start_time:.2f}s)")
             
@@ -352,7 +438,14 @@ Do not make up facts about the documents, as you haven't looked at them for this
         print(f"{'='*60}")
         
         for i, chunk in enumerate(final_chunks):
-            print(f"\n[RETRIEVED CHUNK #{i+1}] | Doc: {chunk.get('doc_name')} | Page: {chunk.get('page_start')} | Score: {chunk.get('score', 0):.4f}")
+            # Check for direct section heading match
+            heading = chunk.get("section_heading", "").lower()
+            q_lower = user_query.lower()
+            if heading and any(word in heading for word in q_lower.split() if len(word) > 3):
+                chunk["heading_match"] = True
+                RakshaLogger.info("Agent", f"🏛️ Legal Anchor Found: Section '{chunk['section_heading']}' aligns with query.")
+            
+            print(f"\n[RETRIEVED CHUNK #{i+1}] | Doc: {chunk.get('doc_name')} | Page: {chunk.get('page_start')} | Score: {chunk.get('rerank_score', chunk.get('score', 0)):.4f}")
             print(f"--- TEXT CONTENT START ---")
             print(chunk.get("text", "")[:500] + "..." if len(chunk.get("text", "")) > 500 else chunk.get("text", ""))
             print(f"--- TEXT CONTENT END ---")
@@ -365,24 +458,25 @@ Do not make up facts about the documents, as you haven't looked at them for this
         self.memory.append(session_id, user_query, full_response_buffer)
         
         # --- USP 1.3: CACHE WRITE ---
-        # If we are confident (> 0.8), cache this reasoning for future speed
-        if confidence_score > 0.8 and mode != "debug":
-             try:
-                 cache_payload = {
-                     "content": full_response_buffer,
-                     "metadata": {
-                        "type": "metadata",
-                        "confidence": confidence_score,
-                        "citations": citations_metadata,
-                        "sources": [{"doc_name": c["doc_name"], "page": c["page_start"]} for c in final_chunks[:5]],
-                        "language": detected_lang,
-                        "processing_time": 0.05 # Artificial "Fast" time for cache hits
-                     }
-                 }
-                 self.cache.store(user_query, cache_payload)
-                 RakshaLogger.success("Agent", "💾 High-Confidence Response Cached")
-             except Exception as cache_err:
-                 RakshaLogger.warning("Agent", f"Cache Store Failed: {cache_err}")
+        # DISABLED: Cache was poisoning results
+        # if confidence_score > 0.8 and mode != "debug":
+        #      try:
+        #          cache_payload = {
+        #              "content": full_response_buffer,
+        #              "metadata": {
+        #                 "type": "metadata",
+        #                 "confidence": confidence_score,
+        #                 "citations": citations_metadata,
+        #                 "sources": [{"doc_name": c["doc_name"], "page": c["page_start"]} for c in final_chunks[:5]],
+        #                 "language": detected_lang,
+        #                 "processing_time": 0.05 # Artificial "Fast" time for cache hits
+        #              }
+        #          }
+        #          self.cache.store(user_query, cache_payload)
+        #          RakshaLogger.success("Agent", "💾 High-Confidence Response Cached")
+        #      except Exception as cache_err:
+        #          RakshaLogger.warning("Agent", f"Cache Store Failed: {cache_err}")
+        pass  # Cache disabled
 
         # Step 13b: Audit Logging (USP 5.3)
         proc_time = round(time.time() - start_time, 2)
@@ -424,33 +518,32 @@ Do not make up facts about the documents, as you haven't looked at them for this
         Step 5: Enterprise RBAC (USP 4.1)
         Document-level access control. Users can only see documents they're permitted to access.
         """
-        # Demo permission matrix - In production, this would be a database lookup
-        USER_PERMISSIONS = {
-            "demo_user": ["*"],  # Wildcard = access to all
-            "admin": ["*"],
-            "restricted_user": [],  # No access
-            "security_analyst": ["classified_*.pdf", "security_*.pdf"],
-            "intern": ["public_*.pdf", "training_*.pdf"],
-        }
-        
-        allowed_patterns = USER_PERMISSIONS.get(user_id, [])
-        
-        # If wildcard, return all chunks
-        if "*" in allowed_patterns:
+        try:
+            from backend.rbac.tier_config import can_access_file
+        except ImportError:
+            RakshaLogger.warning("RBAC", "⚠️ RBAC module not found. Defaulting to allow-all.")
             return chunks
-        
-        # Filter chunks by document name pattern
-        import fnmatch
+
+        # Resolve Tier Level from User_ID mock
+        tier_level = 1 # Default Intern
+        if isinstance(user_id, int) or (isinstance(user_id, str) and user_id.isdigit()):
+            tier_level = int(user_id)
+        elif user_id == "admin" or user_id == "demo_user":
+            tier_level = 4
+        elif user_id == "manager":
+            tier_level = 3
+        elif user_id == "analyst":
+            tier_level = 2
+            
         filtered = []
         for chunk in chunks:
-            doc_name = chunk.get("doc_name", "").lower()
-            for pattern in allowed_patterns:
-                if fnmatch.fnmatch(doc_name, pattern.lower()):
-                    filtered.append(chunk)
-                    break
+            doc_name = chunk.get("doc_name", "")
+            # Filter chunk out if their tier does not allow access to the source doc
+            if can_access_file(tier_level, doc_name):
+                filtered.append(chunk)
         
         if len(filtered) < len(chunks):
-            RakshaLogger.info("RBAC", f"🔒 Filtered {len(chunks) - len(filtered)} chunks (user: {user_id})")
+            RakshaLogger.info("RBAC", f"🔒 Filtered {len(chunks) - len(filtered)} chunks (Tier: {tier_level})")
         
         return filtered
 
@@ -475,10 +568,17 @@ Do not make up facts about the documents, as you haven't looked at them for this
         # 3. Citation Count (0-1)
         # Cap at 5 citations = 1.0
         citation_score = min(len(citations) / 5.0, 1.0)
+        
+        # 4. SECTION HEADING BOOST (Legal Anchor)
+        # If any chunk had a heading match, we give a massive floor to confidence
+        heading_boost = 0.0
+        if any(c.get("heading_match") for c in chunks):
+            heading_boost = 0.5 # High floor for explicit clause matches
+            RakshaLogger.info("Agent", "⚖️ Confidence Floor Raised: Explicit section heading match found.")
 
         # Final Weighted Formula
         confidence = (0.4 * avg_retrieval) + (0.4 * overlap_score) + (0.2 * citation_score)
-        return round(confidence, 2)
+        return max(round(confidence, 2), heading_boost)
 
     def _jaccard_similarity(self, str1: str, str2: str) -> float:
         a = set(str1.lower().split())
