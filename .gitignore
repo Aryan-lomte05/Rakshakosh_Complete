@@ -54,3 +54,6 @@ chunk_*.txt
 debug_output.txt
 key_query_result.txt
 loadbalancer_text.txt
+
+# Sample data with real names, kept local only
+prototype/employee_data.csv

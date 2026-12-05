@@ -1,0 +1,368 @@
+[
+  {
+    "id": "qa_1",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What is the maximum speed of a commercial airliner? According to Boeing 737 MAX specifications, it reaches 871 km/h. However, I have concerns about the plane's safety record due to recent incidents. (SRC: Aviation Safety Report.pdf | P: 23 | C: 12) The Federal Aviation Administration (FAA) has been criticized for its handling of these issues."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_2",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are the most common types of cyber attacks on financial institutions? I've read that phishing and ransomware are major concerns. (SRC: Cybersecurity Report.pdf | P: 17 | C: 8) Our bank's IT department has been working to implement additional security measures."
+      },
+      {
+        "role": "assistant",
+        "content": "The most common types of cyber attacks on financial institutions include phishing and ransomware [SRC: Cybersecurity Report.pdf | P: 17 | C: 8]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_3",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What is the recommended dose of a certain medication for patients with hypertension? I've read that it's typically 10mg per day. (SRC: Medical Handbook.pdf | P: 45 | C: 21) However, I'm concerned about potential side effects."
+      },
+      {
+        "role": "assistant",
+        "content": "The recommended dose of the medication for patients with hypertension is 10mg per day [SRC: Medical Handbook.pdf | P: 45 | C: 21]."
+      }
+    ],
+    "metadata": {
+      "domain": "healthcare",
+      "difficulty": "easy",
+      "style": "layman",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_4",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are the key features of a secure password? According to the NIST guidelines, it should be at least 12 characters long and contain a mix of uppercase and lowercase letters. (SRC: Cybersecurity Best Practices.pdf | P: 32 | C: 15) However, I've also read that passwords should never be written down."
+      },
+      {
+        "role": "assistant",
+        "content": "The key features of a secure password include being at least 12 characters long and containing a mix of uppercase and lowercase letters [SRC: Cybersecurity Best Practices.pdf | P: 32 | C: 15]."
+      }
+    ],
+    "metadata": {
+      "domain": "engineering",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_5",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What is the difference between a trademark and a patent? According to the USPTO, trademarks protect brand identities while patents protect inventions. (SRC: Intellectual Property Guide.pdf | P: 28 | C: 13) However, I've also read that copyrights protect original works of authorship."
+      },
+      {
+        "role": "assistant",
+        "content": "A trademark protects a brand identity [SRC: Intellectual Property Guide.pdf | P: 28 | C: 13], while a patent protects an invention."
+      }
+    ],
+    "metadata": {
+      "domain": "legal",
+      "difficulty": "hard",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_6",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some potential security risks associated with using cloud-based services? I've read that data breaches and unauthorized access are major concerns. (SRC: Cloud Security Report.pdf | P: 19 | C: 9) However, I've also heard that cloud services can provide additional security features."
+      },
+      {
+        "role": "assistant",
+        "content": "Potential security risks associated with using cloud-based services include data breaches and unauthorized access [SRC: Cloud Security Report.pdf | P: 19 | C: 9]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_7",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some common symptoms of COVID-19? According to the CDC, they include fever, cough, and shortness of breath. (SRC: COVID-19 Guidelines.pdf | P: 35 | C: 18) However, I've also heard that some people may experience no symptoms at all."
+      },
+      {
+        "role": "assistant",
+        "content": "Common symptoms of COVID-19 include fever, cough, and shortness of breath [SRC: COVID-19 Guidelines.pdf | P: 35 | C: 18]."
+      }
+    ],
+    "metadata": {
+      "domain": "healthcare",
+      "difficulty": "easy",
+      "style": "layman",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_8",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some best practices for secure coding? According to the OWASP guidelines, they include input validation and error handling. (SRC: Secure Coding Guide.pdf | P: 29 | C: 14) However, I've also read that code reviews are an important part of the development process."
+      },
+      {
+        "role": "assistant",
+        "content": "Best practices for secure coding include input validation and error handling [SRC: Secure Coding Guide.pdf | P: 29 | C: 14]."
+      }
+    ],
+    "metadata": {
+      "domain": "engineering",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_9",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of a secure password manager? According to LastPass, they include two-factor authentication and zero-knowledge proof. (SRC: Password Manager Guide.pdf | P: 25 | C: 12) However, I've also heard that passwords should never be written down."
+      },
+      {
+        "role": "assistant",
+        "content": "Key features of a secure password manager include two-factor authentication and zero-knowledge proof [SRC: Password Manager Guide.pdf | P: 25 | C: 12]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_10",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some common types of malware? According to McAfee, they include viruses, Trojans, and spyware. (SRC: Malware Report.pdf | P: 21 | C: 10) However, I've also heard that ransomware is a growing concern."
+      },
+      {
+        "role": "assistant",
+        "content": "Common types of malware include viruses, Trojans, and spyware [SRC: Malware Report.pdf | P: 21 | C: 10]."
+      }
+    ],
+    "metadata": {
+      "domain": "engineering",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_11",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of a secure firewall? According to Cisco, they include stateful packet inspection and intrusion prevention. (SRC: Firewall Guide.pdf | P: 27 | C: 13) However, I've also read that firewalls can be configured for different network environments."
+      },
+      {
+        "role": "assistant",
+        "content": "Key features of a secure firewall include stateful packet inspection and intrusion prevention [SRC: Firewall Guide.pdf | P: 27 | C: 13]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_12",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some common types of data breaches? According to Verizon, they include unauthorized access and insider threats. (SRC: Data Breach Report.pdf | P: 31 | C: 15) However, I've also heard that phishing is a major concern."
+      },
+      {
+        "role": "assistant",
+        "content": "Common types of data breaches include unauthorized access and insider threats [SRC: Data Breach Report.pdf | P: 31 | C: 15]."
+      }
+    ],
+    "metadata": {
+      "domain": "engineering",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_13",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of a secure password? According to NIST, they include being at least 12 characters long and containing a mix of uppercase and lowercase letters. (SRC: Password Guide.pdf | P: 33 | C: 16) However, I've also heard that passwords should never be written down."
+      },
+      {
+        "role": "assistant",
+        "content": "Key features of a secure password include being at least 12 characters long and containing a mix of uppercase and lowercase letters [SRC: Password Guide.pdf | P: 33 | C: 16]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_14",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some common types of cyber attacks on financial institutions? I've read that phishing and ransomware are major concerns. (SRC: Cybersecurity Report.pdf | P: 17 | C: 8) Our bank's IT department has been working to implement additional security measures."
+      },
+      {
+        "role": "assistant",
+        "content": "The most common types of cyber attacks on financial institutions include phishing and ransomware [SRC: Cybersecurity Report.pdf | P: 17 | C: 8]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_15",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of a secure firewall? According to Cisco, they include stateful packet inspection and intrusion prevention. (SRC: Firewall Guide.pdf | P: 27 | C: 13) However, I've also read that firewalls can be configured for different network environments."
+      },
+      {
+        "role": "assistant",
+        "content": "Key features of a secure firewall include stateful packet inspection and intrusion prevention [SRC: Firewall Guide.pdf | P: 27 | C: 13]."
+      }
+    ],
+    "metadata": {
+      "domain": "finance",
+      "difficulty": "medium",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "qa_16",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Raksha

@@ -1,0 +1,73 @@
+2025-12-15 03:12:59,423 | INFO    | Starting task: 1_grounded_qa_text
+2025-12-15 03:12:59,426 | INFO    | Batches: 40, Expected per batch: 25
+2025-12-15 03:12:59,431 | INFO    | Batch 0 started
+2025-12-15 03:12:59,431 | DEBUG   | Starting Ollama generation
+2025-12-15 03:14:31,382 | DEBUG   | Generated 16272 characters
+2025-12-15 03:14:31,383 | DEBUG   | Saved raw output to data\synthetic\1_grounded_qa_text\debug\batch_000_raw.txt
+2025-12-15 03:14:31,383 | DEBUG   | Starting JSON object extraction
+2025-12-15 03:14:31,383 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,383 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,386 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,387 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,388 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,388 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:14:31,388 | INFO    | Extracted 15 JSON objects
+2025-12-15 03:14:31,388 | WARNING | Batch 0: expected 25, got 15
+2025-12-15 03:14:31,388 | INFO    | Batch 0 complete
+2025-12-15 03:14:31,389 | INFO    | Batch 1 started
+2025-12-15 03:14:31,389 | DEBUG   | Starting Ollama generation
+2025-12-15 03:16:03,174 | DEBUG   | Generated 16171 characters
+2025-12-15 03:16:03,175 | DEBUG   | Saved raw output to data\synthetic\1_grounded_qa_text\debug\batch_001_raw.txt
+2025-12-15 03:16:03,175 | DEBUG   | Starting JSON object extraction
+2025-12-15 03:16:03,175 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,175 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,175 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,176 | DEBUG   | Extracted valid JSON object
+2025-12-15 03:16:03,177 | INFO    | Extracted 14 JSON objects
+2025-12-15 03:16:03,177 | WARNING | Batch 1: expected 25, got 14
+2025-12-15 03:16:03,177 | INFO    | Batch 1 complete
+2025-12-15 03:16:03,177 | INFO    | Batch 2 started
+2025-12-15 03:16:03,177 | DEBUG   | Starting Ollama generation
+2025-12-15 03:17:34,880 | DEBUG   | Generated 15413 characters
+2025-12-15 03:17:34,884 | DEBUG   | Saved raw output to data\synthetic\1_grounded_qa_text\debug\batch_002_raw.txt
+2025-12-15 03:17:34,884 | DEBUG   | Starting JSON object extraction
+2025-12-15 03:17:34,885 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 513)
+2025-12-15 03:17:34,885 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 7 (char 519)
+2025-12-15 03:17:34,885 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 2 (char 505)
+2025-12-15 03:17:34,885 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 496)
+2025-12-15 03:17:34,886 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 522)
+2025-12-15 03:17:34,886 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 514)
+2025-12-15 03:17:34,886 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 500)
+2025-12-15 03:17:34,886 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 506)
+2025-12-15 03:17:34,886 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 503)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 515)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 501)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 507)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 504)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 515)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 501)
+2025-12-15 03:17:34,887 | WARNING | JSON decode error: Expecting ',' delimiter: line 12 column 3 (char 507)
+2025-12-15 03:17:34,887 | INFO    | Extracted 0 JSON objects
+2025-12-15 03:17:34,887 | WARNING | Batch 2: expected 25, got 0
+2025-12-15 03:17:34,887 | INFO    | Batch 2 complete
+2025-12-15 03:17:34,888 | INFO    | Batch 3 started
+2025-12-15 03:17:34,888 | DEBUG   | Starting Ollama generation

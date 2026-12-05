@@ -1,0 +1,413 @@
+[
+  {
+    "id": "q1",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What is the maximum takeoff weight of the F-16 Fighting Falcon?"
+  "The F-16 is a single-engine multirole fighter aircraft manufactured by General Dynamics. [SRC: f16spec.pdf | P: 12 | C: 1]. It has a service ceiling of 50,000 feet. [SRC: f16spec.pdf | P: 15 | C: 3]. The aircraft's powerplant is the Pratt & Whitney F100-PW-200 engine. [SRC: f16spec.pdf | P: 18 | C: 5]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q2",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are the recommended dosages for a patient with chronic pain?"
+      "The standard dosage of morphine is 5-15 mg every 4 hours. [SRC: painmgmt.pdf | P: 25 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "healthcare",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q3",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 787 Dreamliner?"
+ "The Boeing 787 Dreamliner is a wide-body jet airliner manufactured by Boeing. [SRC: boeing787.pdf | P: 3 | C: 1]. The aircraft has a range of 8,555 nautical miles. [SRC: boeing787.pdf | P: 5 | C: 3]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "easy",
+      "style": "layman",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q4",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A380?"
+  "The Airbus A380 is a double-deck, wide-body, four-engine jet airliner manufactured by Airbus. [SRC: airbusa380.pdf | P: 2 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q5",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the General Dynamics F-16 Fighting Falcon?"
+  "The F-16 is a single-engine multirole fighter aircraft manufactured by General Dynamics. [SRC: f16spec.pdf | P: 12 | C: 1]. It has a service ceiling of 50,000 feet. [SRC: f16spec.pdf | P: 15 | C: 3]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q6",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 747-8 Intercontinental?"
+  "The Boeing 747-8 is a wide-body commercial jet airliner manufactured by Boeing. [SRC: boeing747.pdf | P: 10 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q7",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A350 XWB?"
+  "The Airbus A350 is a wide-body, twin-engine jet airliner manufactured by Airbus. [SRC: airbusa350.pdf | P: 5 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q8",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 787 Dreamliner?"
+  "The Boeing 787 is a wide-body jet airliner manufactured by Boeing. [SRC: boeing787.pdf | P: 3 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q9",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A320 family?"
+  "The Airbus A320 is a short- to medium-range, narrow-body, commercial jet airliner manufactured by Airbus. [SRC: airbusa320.pdf | P: 2 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q10",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 747-8 Intercontinental?"
+  "The Boeing 747 is a wide-body commercial jet airliner manufactured by Boeing. [SRC: boeing747.pdf | P: 10 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q11",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A350 XWB?"
+  "The Airbus A350 is a wide-body, twin-engine jet airliner manufactured by Airbus. [SRC: airbusa350.pdf | P: 5 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q12",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 787 Dreamliner?"
+  "The Boeing 787 is a wide-body jet airliner manufactured by Boeing. [SRC: boeing787.pdf | P: 3 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q13",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A320 family?"
+  "The Airbus A320 is a short- to medium-range, narrow-body, commercial jet airliner manufactured by Airbus. [SRC: airbusa320.pdf | P: 2 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q14",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 747-8 Intercontinental?"
+  "The Boeing 747 is a wide-body commercial jet airliner manufactured by Boeing. [SRC: boeing747.pdf | P: 10 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q15",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A350 XWB?"
+  "The Airbus A350 is a wide-body, twin-engine jet airliner manufactured by Airbus. [SRC: airbusa350.pdf | P: 5 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "medium",
+      "style": "brief",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q16",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Boeing 787 Dreamliner?"
+  "The Boeing 787 is a wide-body jet airliner manufactured by Boeing. [SRC: boeing787.pdf | P: 3 | C: 1]."
+      },
+      {
+        "role": "assistant",
+        "content": "Information not available in the provided documents."
+      }
+    ],
+    "metadata": {
+      "domain": "aviation",
+      "difficulty": "hard",
+      "style": "detailed",
+      "has_image": false
+    }
+  },
+  {
+    "id": "q17",
+    "task": "grounded_qa_text",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations in the form [SRC: file | P: page | C: chunk_id]."
+      },
+      {
+        "role": "user",
+        "content": "What are some key features of the Airbus A320 family?"
+  "The Airbus A320 is a short- to medium-range, narrow-body, commercial jet airliner manufactured by Airbus. [SRC: airbusa320.pdf | P: 2 | C: 1].

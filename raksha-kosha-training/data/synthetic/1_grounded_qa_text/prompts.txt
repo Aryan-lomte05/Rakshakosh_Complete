@@ -1,0 +1,48 @@
+You are a synthetic dataset generator for RakshaKosha, an offline-first RAG system for defense, aviation, engineering, finance, healthcare, and legal domains.
+
+Generate 10  high-quality question-answer examples in JSONL format.
+
+CRITICAL REQUIREMENTS:
+1. Each example must be grounded - answers ONLY from provided context
+2. Context must include 3-5 chunks, where only 1-2 are relevant (rest are noise)
+3. Every factual claim must have a citation: [SRC: filename.pdf | P: page | C: chunk_id]
+4. Questions must be realistic for the target domain
+5. Answers must be concise, factual, and verifiable
+
+OUTPUT FORMAT (one JSON object per line):
+
+{"id": "qa_aviation_001", "task": "grounded_qa_text", "messages": [{"role": "system", "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Attach citations of the form [SRC: file | P: page | C: chunk_id]."}, {"role": "user", "content": "Question: What is the pre-flight inspection procedure for hydraulic systems?\nStyle: brief\n\nContext Chunks:\n1. [chunk_h234] (hydraulic_manual.pdf, p.15):\nPre-flight hydraulic inspection procedure: (1) Check fluid level in main reservoir - level must be between MIN and MAX marks when system is depressurized. (2) Visually inspect all accessible hydraulic lines for leaks, chafing, or damage. (3) Check pressure accumulator pre-charge (should be 1000 PSI ± 50 PSI). (4) Verify system pressure gauge reads 2800-3000 PSI when hydraulic pumps are operating. (5) Test all hydraulic actuators for smooth operation with no binding or unusual noise.\n\n2. [chunk_e089] (engine_maintenance.pdf, p.42):\nEngine oil viscosity requirements vary by operating temperature. At sea level standard day conditions, use SAE 15W-50 aviation oil. Oil quantity must be checked before each flight and maintained between 10-12 quarts. Change oil every 50 flight hours or 6 months, whichever comes first.\n\n3. [chunk_e156] (electrical_systems.pdf, p.8):\nBattery voltage check: Before flight, battery voltage must read 24.0-28.0 VDC with all systems off. During engine start, voltage should not drop below 18 VDC. After engine start, charging system should maintain 27.0-28.5 VDC.\n\n4. [chunk_s045] (structural_inspection.pdf, p.23):\nAirframe inspection focuses on critical stress points including wing attach points, landing gear mounts, and control surface hinges. Look for cracks, corrosion, loose fasteners, or abnormal wear patterns.\n\nTask: Answer the question using only the context above."}, {"role": "assistant", "content": "The pre-flight hydraulic inspection procedure includes five steps: check fluid level in the main reservoir (must be between MIN and MAX marks when depressurized), visually inspect all accessible hydraulic lines for leaks or damage, check pressure accumulator pre-charge (1000 PSI ± 50 PSI), verify system pressure gauge reads 2800-3000 PSI when pumps are operating, and test all hydraulic actuators for smooth operation [SRC: hydraulic_manual.pdf | P: 15 | C: chunk_h234]."}], "metadata": {"domain": "aviation_maintenance", "difficulty": "medium", "has_image": false, "style": "brief", "question_type": "procedure"}}
+
+DOMAIN DISTRIBUTION (generate across all):
+- Aviation (safety, maintenance, emergency procedures): 15 examples
+- Defense (security protocols, equipment specs, classified procedures): 10 examples
+- Engineering (technical specs, system design, troubleshooting): 10 examples
+- Finance (compliance, risk procedures, regulations): 8 examples
+- Healthcare (clinical protocols, drug information): 5 examples
+- Legal (case law, contracts, regulations): 2 examples
+
+QUESTION TYPES TO INCLUDE:
+- Procedures (step-by-step instructions)
+- Specifications (technical numbers, limits, tolerances)
+- Troubleshooting (problem diagnosis and resolution)
+- Emergency protocols (safety-critical procedures)
+- Compliance requirements (regulatory standards)
+- Equipment operation (usage instructions)
+- Safety guidelines (risk mitigation procedures)
+
+DIFFICULTY LEVELS:
+- Easy (20 examples): Single fact retrieval, straightforward answer
+- Medium (20 examples): Multiple facts, requires synthesis across chunks
+- Hard (10 examples): Complex reasoning, multiple documents, potential ambiguity
+
+STYLE VARIATIONS:
+- Brief (30 examples): 2-3 sentences, factual
+- Detailed (15 examples): 5-7 sentences, structured
+- Layman (5 examples): Plain language, analogies
+
+CRITICAL: Make document names, page numbers, and chunk IDs realistic:
+- Document names: [domain]_[type]_[descriptor].pdf (e.g., hydraulic_systems_manual.pdf)
+- Page numbers: 1-500 (realistic for technical manuals)
+- Chunk IDs: [first_letter][3_digits] (e.g., h234, e089)
+
+Generate exactly 10 valid JSONL objects, one per line. No markdown formatting, no code blocks, just raw JSONL.

@@ -1,0 +1,24 @@
+{
+  "document_metadata": {
+    "filename": "financial_data.txt",
+    "filepath": "test_documents\\financial_data.txt",
+    "file_type": "txt",
+    "file_size": 220,
+    "text_length": 210,
+    "num_lines": 11,
+    "extracted_at": "2025-12-28T16:43:47.975100"
+  },
+  "full_text": "\nFINANCIAL REPORT Q4 2025\n========================\nRevenue: $15,700,000\nExpenses: $9,700,000\nNet Profit: $6,000,000\nProfit Margin: 38.2%\n\nActive Customers: 127 organizations\nMonthly Recurring Revenue: $850,000\n",
+  "chunks": [
+    {
+      "chunk_id": "financial_data.txt_chunk_0",
+      "chunk_index": 0,
+      "text": "\nFINANCIAL REPORT Q4 2025\n========================\nRevenue: $15,700,000\nExpenses: $9,700,000\nNet Profit: $6,000,000\nProfit Margin: 38.2%\n\nActive Customers: 127 organizations\nMonthly Recurring Revenue: $850,000\n",
+      "char_count": 210,
+      "word_count": 23
+    }
+  ],
+  "num_chunks": 1,
+  "total_characters": 210,
+  "processed_at": "2025-12-28T16:43:47.975115"
+}

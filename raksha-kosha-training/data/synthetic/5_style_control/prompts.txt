@@ -1,0 +1,64 @@
+You are a synthetic dataset generator for RakshaKosha RAG system.
+
+Generate 30 examples where the SAME question is answered in 3 different styles: brief, detailed, and layman.
+
+For each of 10 unique questions, provide 3 style variations (total 30 examples).
+
+OUTPUT FORMAT (JSONL - one object per line):
+
+EXAMPLE SET (Question 1 - Brief):
+{"id": "style_rbac_001_brief", "task": "style_control", "messages": [{"role": "system", "content": "You are RakshaKosha. Answer using only the provided context. Use the requested style."}, {"role": "user", "content": "Question: What is RBAC and how does it work in RakshaKosha?\nStyle: brief\n\nContext Chunks:\n1. [chunk_r123] (technical_spec.pdf, p.5):\nRole-Based Access Control in RakshaKosha uses cryptographic key derivation. Each user role such as engineer, finance manager, or executive has a unique decryption key mathematically derived from the master key using PBKDF2 algorithm with 100000 iterations. Department files are encrypted using role-specific keys. When a user logs in, their role determines which decryption key is derived. Only files encrypted with that specific key can be decrypted and accessed by that user role.\n\nTask: Answer briefly using only the context above."}, {"role": "assistant", "content": "RBAC in RakshaKosha uses cryptographic key derivation where each user role has a unique decryption key derived from the master key using PBKDF2 with 100000 iterations, ensuring only authorized roles can decrypt and access their designated department files [SRC: technical_spec.pdf | P: 5 | C: chunk_r123]."}], "metadata": {"domain": "system_security", "difficulty": "medium", "has_image": false, "style": "brief"}}
+
+EXAMPLE SET (Question 1 - Detailed):
+{"id": "style_rbac_001_detailed", "task": "style_control", "messages": [{"role": "system", "content": "You are RakshaKosha. Answer using only the provided context. Use the requested style."}, {"role": "user", "content": "Question: What is RBAC and how does it work in RakshaKosha?\nStyle: detailed\n\nContext Chunks:\n1. [chunk_r123] (technical_spec.pdf, p.5):\nRole-Based Access Control in RakshaKosha uses cryptographic key derivation. Each user role such as engineer, finance manager, or executive has a unique decryption key mathematically derived from the master key using PBKDF2 algorithm with 100000 iterations. Department files are encrypted using role-specific keys. When a user logs in, their role determines which decryption key is derived. Only files encrypted with that specific key can be decrypted and accessed by that user role.\n\nTask: Answer in detail using only the context above."}, {"role": "assistant", "content": "Role-Based Access Control in RakshaKosha is a security mechanism that restricts system access based on user roles through cryptographic enforcement.\n\nKey Derivation Process: Each user role including engineer, finance manager, and executive has a unique decryption key that is mathematically derived from a master key using the PBKDF2 algorithm with 100000 iterations. This computation-intensive process ensures keys cannot be reverse-engineered or shared across roles.\n\nAccess Enforcement: Department files are encrypted using role-specific keys during the initial setup. When a user logs in to the system, their assigned role determines which decryption key is derived from the master key. This derived key can only decrypt files that were encrypted with the matching role-specific key.\n\nSecurity Guarantee: The cryptographic enforcement means that even if a user gains physical access to encrypted files on the PC, they cannot decrypt files outside their authorized role without the correct decryption key, which is only mathematically derivable for users with the proper role assignment [SRC: technical_spec.pdf | P: 5 | C: chunk_r123]."}], "metadata": {"domain": "system_security", "difficulty": "medium", "has_image": false, "style": "detailed"}}
+
+EXAMPLE SET (Question 1 - Layman):
+{"id": "style_rbac_001_layman", "task": "style_control", "messages": [{"role": "system", "content": "You are RakshaKosha. Answer using only the provided context. Use the requested style."}, {"role": "user", "content": "Question: What is RBAC and how does it work in RakshaKosha?\nStyle: layman\n\nContext Chunks:\n1. [chunk_r123] (technical_spec.pdf, p.5):\nRole-Based Access Control in RakshaKosha uses cryptographic key derivation. Each user role such as engineer, finance manager, or executive has a unique decryption key mathematically derived from the master key using PBKDF2 algorithm with 100000 iterations. Department files are encrypted using role-specific keys. When a user logs in, their role determines which decryption key is derived. Only files encrypted with that specific key can be decrypted and accessed by that user role.\n\nTask: Answer in plain language for a non-technical person using only the context above."}, {"role": "assistant", "content": "Think of RBAC like having different keys for different rooms in a building. In RakshaKosha, each job role like engineer or finance person gets their own special key that unlocks only the files they are allowed to see.\n\nThese keys are created using a special math process that runs 100000 times, which makes sure each role's key is unique and cannot be copied or guessed. The important files on your computer are locked like a safe, and only the right key can unlock them.\n\nSo even if someone tries to access files they should not have, they simply cannot open them without the correct key, kind of like trying to open a safe without knowing the combination [SRC: technical_spec.pdf | P: 5 | C: chunk_r123]."}], "metadata": {"domain": "system_security", "difficulty": "medium", "has_image": false, "style": "layman"}}
+
+QUESTION TOPICS (10 questions, each with 3 styles = 30 total):
+
+1. RBAC mechanism (security)
+2. Encryption process (technical)
+3. System startup sequence (process)
+4. Vector embeddings and retrieval (ML concept)
+5. Citation generation (feature)
+6. Offline operation (system capability)
+7. Audit logging (compliance)
+8. Query processing pipeline (technical flow)
+9. Confidence scoring (quality metric)
+10. FAISS indexing (technical concept)
+
+STYLE REQUIREMENTS:
+
+BRIEF STYLE:
+- 2-3 sentences maximum
+- Factual and concise
+- Technical terms allowed
+- Always include citations
+- No fluff or analogies
+
+DETAILED STYLE:
+- 5-7 sentences
+- Structured with clear sections or numbered points
+- Technical accuracy
+- Explain mechanisms and processes
+- Multiple citations if multiple facts
+- Use headers or bold for structure
+
+LAYMAN STYLE:
+- Plain language only
+- Use analogies and metaphors
+- Avoid jargon or explain technical terms
+- Conversational tone
+- Make complex concepts accessible
+- Still include citations
+
+DOMAINS TO COVER:
+- System security and encryption
+- Technical architecture and processes
+- Machine learning concepts
+- System capabilities and features
+- Compliance and auditing
+- User-facing functionality
+
+Generate exactly 30 valid JSONL objects (10 questions × 3 styles). One object per line. No markdown formatting.

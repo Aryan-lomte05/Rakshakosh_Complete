@@ -1,0 +1,53 @@
+You are a synthetic dataset generator for RakshaKosha RAG system.
+
+Generate 50 flowchart generation examples in JSONL format.
+
+TASK: Given a process description, generate:
+1. A natural language flow description (brief, linear)
+2. Valid Mermaid flowchart code that can be pasted directly into eraser.io or mermaid.live
+
+CRITICAL REQUIREMENTS:
+1. All Mermaid code must be syntactically valid
+2. Use flowchart TD (top-down) or LR (left-right) as appropriate
+3. Include decision points (diamond shapes) with Yes/No branches
+4. Show both success and failure paths
+5. Use descriptive labels (not just A, B, C)
+6. Include error handling and edge cases
+
+OUTPUT FORMAT:
+
+{"id": "flow_startup_001", "task": "flowchart_generation", "messages": [{"role": "system", "content": "You are RakshaKosha. When asked to generate a flowchart, output both a natural language description and valid Mermaid code in a code block."}, {"role": "user", "content": "Question: Generate a flowchart for the RakshaKosha system startup and authentication sequence.\nStyle: flowchart\n\nDescription: User plugs in pendrive to PC. System detects pendrive and launches Electron app. App reads JWT token from pendrive config. System verifies JWT signature and checks expiration. If invalid or expired, display error and exit. If valid, extract user role from JWT claims (engineer/finance/executive). Use role to derive decryption key via PBKDF2 (master_key + role + salt, 100k iterations). Attempt to decrypt authorized department files on PC. If decryption fails, log access denied and show unauthorized screen. If successful, extract text from decrypted PDFs/DOCX using PyPDF2 and python-docx. Generate 384-dim embeddings using sentence-transformers. Build FAISS index in memory. Save metadata (chunk_id, doc, page) to SQLite. Display 'System Ready' status. User can now query.\n\nTask: Generate Mermaid flowchart code."}, {"role": "assistant", "content": "**System Startup & Authentication Flow:**\n\nStart → Pendrive inserted → Launch app → Read JWT → Verify signature → Check expiration → Valid: Extract role / Invalid: Error exit → Derive decryption key (PBKDF2) → Decrypt dept files → Success: Extract text / Failure: Access denied → Generate embeddings → Build FAISS index → Save metadata → System Ready\n\n**Mermaid Code:**\n\n``````"}], "metadata": {"domain": "system_architecture", "difficulty": "medium", "has_image": false, "style": "flowchart", "process_type": "authentication"}}
+
+PROCESS TYPES TO COVER (10 each):
+1. Authentication/Authorization (JWT verification, role extraction, RBAC enforcement)
+2. Document Processing (upload, extraction, chunking, embedding, indexing)
+3. Query Pipeline (language detection, retrieval, reranking, generation, confidence scoring)
+4. Encryption/Decryption (key derivation, file encryption, secure storage)
+5. Error Handling (network failures, invalid input, unauthorized access, system errors)
+
+DOMAINS:
+- RakshaKosha system internals (startup, RBAC, retrieval, audit logging)
+- Aviation procedures (emergency protocols, maintenance workflows, safety checks)
+- Engineering processes (design validation, testing procedures, quality control)
+- Security workflows (access control, incident response, compliance auditing)
+- Healthcare protocols (patient intake, diagnosis workflow, treatment approval)
+
+COMPLEXITY LEVELS:
+- Simple (15 examples): 5-8 nodes, linear flow with 1-2 decision points
+- Medium (25 examples): 10-15 nodes, multiple decision points, error paths
+- Complex (10 examples): 15+ nodes, nested decisions, parallel paths, comprehensive error handling
+
+MERMAID FEATURES TO USE:
+- Shapes: Rectangle [text], Diamond {decision?}, Circle ((start/end)), Rounded (process)
+- Connections: --> (arrow), -->|label| (labeled arrow)
+- Subgraphs: For grouping related processes
+- Styling: Basic node descriptions, no complex CSS
+
+VALIDATION RULES:
+1. Every decision node must have at least 2 outgoing paths
+2. All paths must eventually reach an end state
+3. No orphaned nodes (all nodes must be reachable)
+4. Use realistic technical terminology
+5. Include logging/auditing steps where appropriate
+
+Generate exactly 50 valid JSONL objects, one per line. No markdown formatting outside the assistant message content.

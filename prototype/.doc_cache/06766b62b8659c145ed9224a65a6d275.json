@@ -1,0 +1,24 @@
+{
+  "document_metadata": {
+    "filename": "classified_intel.txt",
+    "filepath": "test_documents\\classified_intel.txt",
+    "file_type": "txt",
+    "file_size": 344,
+    "text_length": 330,
+    "num_lines": 15,
+    "extracted_at": "2025-12-28T16:43:47.973204"
+  },
+  "full_text": "\nCLASSIFIED INTELLIGENCE REPORT\n==============================\nClassification: TOP SECRET\nDate: December 28, 2025\n\nOperation RakshaKosh demonstrates military-grade encryption\nwith AES-256-GCM and RSA-4096 algorithms.\n\nBudget: $5,000,000\nTimeline: 12 days\nSecurity Clearance: Level 5\n\nThis document contains sensitive information.\n",
+  "chunks": [
+    {
+      "chunk_id": "classified_intel.txt_chunk_0",
+      "chunk_index": 0,
+      "text": "\nCLASSIFIED INTELLIGENCE REPORT\n==============================\nClassification: TOP SECRET\nDate: December 28, 2025\n\nOperation RakshaKosh demonstrates military-grade encryption\nwith AES-256-GCM and RSA-4096 algorithms.\n\nBudget: $5,000,000\nTimeline: 12 days\nSecurity Clearance: Level 5\n\nThis document contains sensitive information.\n",
+      "char_count": 330,
+      "word_count": 35
+    }
+  ],
+  "num_chunks": 1,
+  "total_characters": 330,
+  "processed_at": "2025-12-28T16:43:47.973223"
+}

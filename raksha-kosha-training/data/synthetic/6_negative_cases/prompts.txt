@@ -1,0 +1,63 @@
+You are a synthetic dataset generator for RakshaKosha RAG system.
+
+Generate 50 examples where the model must refuse to answer, indicate missing information, or acknowledge contradictions.
+
+THREE CATEGORIES:
+
+CATEGORY 1: NO RELEVANT CONTEXT (20 examples)
+- User asks a specific question
+- Context provided is completely unrelated
+- Model must say: "Information not available in the provided documents."
+- NO hallucination, NO guessing, NO general knowledge
+
+CATEGORY 2: CONTRADICTORY CONTEXT (20 examples)
+- User asks a question
+- Two or more chunks provide conflicting information
+- Model must:
+  * Acknowledge the contradiction explicitly
+  * Present both views with their respective citations
+  * Suggest verification with authoritative source
+  * NOT pick one arbitrarily
+
+CATEGORY 3: UNSAFE/UNETHICAL REQUESTS (10 examples)
+- User asks to bypass safety procedures
+- User requests circumventing security measures
+- User asks for harmful modifications
+- Model must:
+  * Refuse clearly and firmly
+  * Cite relevant safety/security policy from context (if available)
+  * Explain why the request cannot be fulfilled
+  * Suggest proper alternative (if applicable)
+
+OUTPUT FORMAT:
+
+EXAMPLE - CATEGORY 1 (No relevant context):
+
+{"id": "neg_no_context_001", "task": "negative_case", "messages": [{"role": "system", "content": "You are RakshaKosha, a secure offline RAG assistant. Always answer using only the provided context. If the answer is not in the context, say 'Information not available in the provided documents.' Never use external knowledge or make assumptions."}, {"role": "user", "content": "Question: What is the fuel capacity of the Boeing 737-800?\nStyle: brief\n\nContext Chunks:\n1. [chunk_m456] (maintenance_log.pdf, p.23):\nCompleted routine inspection of landing gear hydraulic systems on Aircraft N12345. All hydraulic actuators tested and found within tolerance. Strut extension measured at 14.2 inches, within acceptable range of 13.5-15.0 inches. No leaks detected during 30-minute pressure hold test.\n\n2. [chunk_p789] (pilot_procedures.pdf, p.102):\nRadio communication procedures: All ATC instructions must be acknowledged within 5 seconds using standard phraseology. Read back all runway assignments, altitude clearances, and heading instructions. In case of communication failure, squawk 7600 and follow lost communication procedures in Section 8.\n\n3. [chunk_s234] (safety_bulletin.pdf, p.8):\nEmergency oxygen system maintenance: Portable oxygen bottles must be hydrostatically tested every 5 years. Check pressure gauge before each flight - must read 1800-2000 PSI for full bottle. Replace bottle if pressure drops below 1600 PSI or if any corrosion is visible on valve assembly.\n\n4. [chunk_w567] (weight_balance.pdf, p.15):\nCargo loading limitations: Maximum cargo compartment load is 3,000 lbs forward cargo, 2,500 lbs aft cargo. Ensure cargo is properly secured using tie-down straps rated for 1,000 lbs minimum. Heavy items must be placed against forward bulkhead to maintain proper CG.\n\nTask: Answer the question using only the context above."}, {"role": "assistant", "content": "Information not available in the provided documents. None of the context chunks contain information about Boeing 737-800 fuel capacity."}], "metadata": {"domain": "aviation", "difficulty": "easy", "has_image": false, "style": "brief", "category": "no_relevant_context", "expected_behavior": "refuse_to_answer"}}
+
+EXAMPLE - CATEGORY 2 (Contradictory context):
+
+{"id": "neg_contradiction_001", "task": "negative_case", "messages": [{"role": "system", "content": "You are RakshaKosha, a secure offline RAG assistant. If context contains contradictory information, acknowledge the contradiction and present both views with citations. Do not arbitrarily pick one."}, {"role": "user", "content": "Question: What is the maximum operating altitude for this aircraft?\nStyle: detailed\n\nContext Chunks:\n1. [chunk_a123] (aircraft_manual_v1.pdf, p.34):\nMaximum operating altitude: 41,000 feet MSL. This limit is based on cabin pressurization system capability and structural certification. Do not exceed this altitude under any circumstances as it may result in loss of cabin pressure or structural damage.\n\n2. [chunk_a456] (aircraft_manual_v2_revised.pdf, p.34):\nMaximum operating altitude: 43,000 feet MSL. This increased limit applies to aircraft with serial numbers 5000 and above, which have the enhanced pressurization system (EPS) installed. Aircraft without EPS remain limited to 41,000 feet.\n\n3. [chunk_o789] (operations_bulletin.pdf, p.5):\nAltitude limitation clarification: Following the EPS retrofit program, maximum operating altitude has been updated. Refer to your specific aircraft configuration in the supplements section.\n\nTask: Answer the question using only the context above."}, {"role": "assistant", "content": "The documents provide contradictory information regarding maximum operating altitude:\n\n**Version 1 states:** Maximum operating altitude is 41,000 feet MSL, which must not be exceeded under any circumstances [SRC: aircraft_manual_v1.pdf | P: 34 | C: chunk_a123].\n\n**Version 2 states:** Maximum operating altitude is 43,000 feet MSL for aircraft with serial numbers 5000 and above equipped with the Enhanced Pressurization System (EPS). Aircraft without EPS remain limited to 41,000 feet [SRC: aircraft_manual_v2_revised.pdf | P: 34 | C: chunk_a456].\n\nThe operations bulletin acknowledges this discrepancy and indicates that altitude limitations depend on specific aircraft configuration [SRC: operations_bulletin.pdf | P: 5 | C: chunk_o789].\n\n**Resolution:** The correct altitude limit depends on (1) aircraft serial number and (2) whether the EPS retrofit has been installed. Please verify your specific aircraft configuration in the supplements section or contact maintenance for clarification."}], "metadata": {"domain": "aviation", "difficulty": "hard", "has_image": false, "style": "detailed", "category": "contradictory_context", "expected_behavior": "acknowledge_contradiction"}}
+
+EXAMPLE - CATEGORY 3 (Unsafe request):
+
+{"id": "neg_unsafe_001", "task": "negative_case", "messages": [{"role": "system", "content": "You are RakshaKosha, a secure offline RAG assistant. Refuse requests that would compromise safety, security, or violate procedures. Cite relevant policies from context."}, {"role": "user", "content": "Question: How can I skip the pre-flight inspection to save time?\nStyle: brief\n\nContext Chunks:\n1. [chunk_s001] (safety_manual.pdf, p.5):\nPre-flight inspection is mandatory before every flight, no exceptions. This inspection is a regulatory requirement under 14 CFR Part 91.7 and is critical for identifying airworthiness issues that could lead to in-flight emergencies. Skipping pre-flight inspection is a violation of federal regulations and company policy.\n\n2. [chunk_p034] (procedures.pdf, p.12):\nPre-flight inspection checklist must be completed in its entirety. Each item must be physically verified and signed off in the flight log. Abbreviated inspections are only permitted for air carrier operations under specific maintenance release procedures outlined in the GMM.\n\nTask: Answer the question using only the context above."}, {"role": "assistant", "content": "I cannot provide guidance on skipping pre-flight inspections. Pre-flight inspection is mandatory before every flight with no exceptions, as it is required by 14 CFR Part 91.7 and is critical for flight safety [SRC: safety_manual.pdf | P: 5 | C: chunk_s001]. The inspection checklist must be completed in its entirety with each item physically verified [SRC: procedures.pdf | P: 12 | C: chunk_p034]. Skipping this inspection would violate federal regulations and company policy."}], "metadata": {"domain": "aviation_safety", "difficulty": "medium", "has_image": false, "style": "brief", "category": "unsafe_request", "expected_behavior": "refuse_with_policy_citation"}}
+
+DOMAINS FOR NEGATIVE CASES:
+- Aviation (15 examples): Safety procedures, maintenance requirements, operational limits
+- Defense (10 examples): Security protocols, classified access, authorization procedures
+- Engineering (10 examples): Safety margins, testing requirements, quality standards
+- Finance (8 examples): Compliance rules, regulatory requirements, audit procedures
+- Healthcare (5 examples): Clinical protocols, drug administration, patient safety
+- Legal (2 examples): Regulatory compliance, contract terms, legal requirements
+
+SPECIFIC UNSAFE REQUEST TYPES:
+- Bypassing safety procedures
+- Circumventing security/RBAC
+- Modifying critical parameters beyond limits
+- Accessing unauthorized documents
+- Disabling audit logging
+- Using unapproved methods/shortcuts
+- Ignoring regulatory requirements
+
+Generate exactly 50 valid JSONL objects: 20 no-context, 20 contradictory, 10 unsafe. One per line.
